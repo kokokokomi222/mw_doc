@@ -1,0 +1,96 @@
+<h1 class="event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Event Node"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Player Notification is Retrieved</h1>
+<p>
+    <div class="early_info"><img src="/mw_doc/early_info.webp" alt="Early Info"><p>This documentation was published soon after the release of this node. Some of the information may be inaccurate. <a href="https://forms.gle/SEe61aTg6L3Am65B9">Let me know</a> if you find something wrong.</p></div>
+</p>
+<p>
+    Triggers after asynchronous notification retrieval request, returning player notifications if the request is successful.
+</p>
+
+<h2>Output Values</h2>
+<ul>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Request Notification Event Name</span> (String) - Name of the notification event. 
+    </li>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Notification Retrieval Result</span> (Enumeration) - One of <code>Too many requests</code>, <code>Notification Request Timed Out</code>, <code>Success</code>, and <code>Request Failure</code>.
+    </li>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Player Notification Configuration ID</span> (Configuration ID) - Configuration ID of the player notification used, as defined in Player Notification Data Management. e.g. <code>1073741825</code>
+    </li>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Recipient Player Entity</span> (Entity) - Player entity that is receiving the notification.
+    </li>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Notification Content List</span> (List) - List of notification structures. This must be set to the correct type in order for this node to function.
+    </li>
+</ul>
+
+<h2>Usage</h2>
+<p>
+    Version 7.3 introduced the ability to asynchronously send data to other players.
+    Data can be sent from one player to another,
+    even though the receiver is not currently online.
+</p>
+<p>
+    This node triggers after running <a href="?node=request_player_notifications" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Request Player Notifications</a>,
+    giving the result of the notification retrieval request.
+</p>
+<p>
+    It is <span class="emphasis">very important</span> to set the type of <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Notification Content List</span>.
+    This node will either not trigger or fail stage verification
+    if the type is not set properly,
+    and the editor's error message will not be helpful for resolving this issue.
+    It must be a list of structure, where the structure is
+    the structure configured for <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Player Notification Configuration ID</span>
+    in Player Notification Data Management.
+</p>
+
+<h2>Example</h2>
+<p>
+    This example continues from the example in <a href="?node=request_send_player_notification" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Request Send Player Notification</a>.
+    We will now receive the notification sent from that example.
+</p>
+<p>
+    When the tab is selected, we request to retrieve the notifications
+    received by the player that selected the tab.
+</p>
+<p>
+    When the notifications are retrieved, we check that it is the correct request
+    (checking the request event name) and check that the request was successful.
+    If all checks are good, we iterate over the list of notification data
+    and print the scores.
+    <img src="/mw_doc/image/request_player_notification_example.webp" alt="request player notification example" class="expandable_img" loading="lazy"/>
+</p>
+
+<h2>Notes</h2>
+<ul>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Notification Retrieval Result</span> returns <code>Too many requests</code>
+        when roughly more than 10 requests are made per 10 second.
+        More testing is needed to precisely determine the rate throttling behavior.
+    </li>
+</ul>
+
+<h2>Performance</h2>
+<p>
+    This node took ~3 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
+
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=request_player_notifications" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Request Player Notifications</a>
+    </li>
+</ul>
+
+<h2>Credits</h2>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/W/when_player_notification_is_retrieved.md">See Edit History</a></p>
+    <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

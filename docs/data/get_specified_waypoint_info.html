@@ -1,33 +1,81 @@
 <h1 class="query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Query Node"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Specified Waypoint Info</h1>
 <p>
-     Searches the specified Waypoint information for the given Path
+    Gets the location and rotation of a waypoint in a path.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Path Index</span> (Integer) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Path Index</span> (Integer) - ID of a path, as found in Path Management. e.g. <code>1073741825</code>
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Path Waypoint ID</span> (Integer) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Path Waypoint ID</span> (Integer) - Index of the waypoint. 1-indexed. e.g. <code>1</code>
     </li>
 </ul>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Waypoint Location</span> (3D Vector) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Waypoint Location</span> (3D Vector) - Location of the waypoint.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Waypoint Orientation</span> (3D Vector) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Waypoint Orientation</span> (3D Vector) - Rotation of the waypoint.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Path is a sequence of waypoints on the scene.
+    Path can be used by basic motion device component to follow along.
+    Path can also be used by creations for patrolling.
+    Paths are created and configured from Path Management.
+</p>
+<p>
+    Use this node get the number of waypoints of a path.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we calculate the length of a path.
+    We get the number of waypoints in the path, say N, and iterate from 2 to N.
+    For loop value i, We get the locations of ith and i+1th waypoints of the path,
+    take the distance between the two points and add that result to the local variable.
+    After the loop is complete, we print the local variable value.
+    <img src="/mw_doc/image/get_specified_waypoint_info_example.webp" alt="get specified waypoint info example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Path Index</span> is not an ID of a path,
+        this node returns <code>(0, 0, 0)</code> for both outputs.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Path Waypoint ID</span> is not an index of a waypoint of the path,
+        this node returns <code>(0, 0, 0)</code> for both outputs
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~2 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=get_the_number_of_waypoints_in_the_global_path" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get the Number of Waypoints in the Global Path</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/G/get_specified_waypoint_info.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

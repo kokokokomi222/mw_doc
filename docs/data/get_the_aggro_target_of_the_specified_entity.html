@@ -1,27 +1,95 @@
 <h1 class="query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Query Node"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get the Aggro Target of the Specified Entity</h1>
 <p>
-     Get Aggro Target of Specific Entity
+    <div class="beyond_mode_only"><img src="/mw_doc/beyond_mode.webp" alt="Beyond Mode"><p>This server node is only available in <span class="emphasis">Beyond Mode</span>.</p></div>
+</p>
+<p>
+    Gets the aggro target of an entity.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Aggro Owner</span> (Entity) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Aggro Owner</span> (Entity) - Entity to get the aggro target from.
     </li>
 </ul>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Aggro Target</span> (Entity) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Aggro Target</span> (Entity) - Aggro target of the entity. Default entity <code>0</code> if the entity does not have an aggro target.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    This node only works in custom aggro mode,
+    which can be configured from stage setting.
+    Custom aggro lets you control targeting behavior for creatures and objects.
+    In default aggro mode, none of the custom aggro nodes work.
+    <img src="/mw_doc/image/custom_aggro_config.webp" alt="custom aggro config" class="expandable_img" loading="lazy"/>
+    See <a class="outbound_link" href="https://act.hoyoverse.com/ys/ugc/tutorial/detail/mhw9ut96q96y">aggro configuration</a>
+    for more detail and vocabulary on custom aggro mode.
+</p>
+<p>
+    Use this node to get the aggro target of an entity.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we have a tab on an aggro owner.
+    When the tab is selected, we get the aggro value of the aggro target of the aggro owner.
+    We multiply that value with the global aggro transfer multiplier and print the result.
+    The resulting number is the amount of aggro value needed for this aggro owner to change target.
+    <img src="/mw_doc/image/query_the_aggro_value_of_the_specified_entity_example.webp" alt="query the aggro value of the specified entity example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        If the stage is in default aggro mode,
+        this node raises "Entity component does not exist" error,
+        and returns the empty list.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Aggro Owner</span> is not a character, creature, or object entity,
+        this node raises "Entity does not exist" error,
+        which can be misleading, and returns the default entity, <code>0</code>.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Aggro Owner</span> is not an aggro owner,
+        (such as object entity with aggro record disabled or character entity),
+        this node raises "Entity component does not exist" error,
+        and returns the default entity, <code>0</code>.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Aggro Owner</span> does not have an aggro target,
+        this node returns the default entity, <code>0</code>.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took 1 unit to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=get_list_of_owners_that_have_the_target_as_their_aggro_target" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get List of Owners That Have the Target As Their Aggro Target</a>
+    </li>
+    <li>
+        <a href="?node=get_the_aggro_list_of_the_specified_entity" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get the Aggro List of the Specified Entity</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/G/get_the_aggro_target_of_the_specified_entity.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

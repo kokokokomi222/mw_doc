@@ -1,0 +1,108 @@
+<h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Request Player Nickname</h1>
+<p>
+    <div class="early_info"><img src="/mw_doc/early_info.webp" alt="Early Info"><p>This documentation was published soon after the release of this node. Some of the information may be inaccurate. <a href="https://forms.gle/SEe61aTg6L3Am65B9">Let me know</a> if you find something wrong.</p></div>
+</p>
+<p>
+    Requests nicknames of players from credentials.
+</p>
+
+<h2>Input Parameters</h2>
+<ul>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Player Credential List</span> (List of Player Credentials) - List of player credentials to get the nicknames for.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Nickname Request Event Name</span> (String) - Name of the request event. This is passed to the event, so that different requests can be distinguished.
+    </li>
+</ul>
+
+<h2>Usage</h2>
+<p>
+    Version 7.3 introduced mirrored saves
+    and the ability to asynchronously send data to other players.
+    Use this node to get player nicknames associated with a mirrored save or a notification.
+</p>
+<p>
+    The result of this node can be obtained from <a href="?node=when_player_nickname_is_retrieved" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Player Nickname is Retrieved</a>.
+</p>
+<p>
+    Use <a href="?node=get_player_nickname" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Player Nickname</a> instead to get the nickname of players currently in the stage.
+</p>
+
+<h2>Example</h2>
+<p>
+    In this example, when a player selects the tab,
+    we want to print nicknames of friends of the player
+    that played this stage and left a mirrored save.
+</p>
+<p>
+    When the tab is selected, we first request
+    credentials of friends of the player with a mirrored save.
+</p>
+<p>
+    When the credentials are retrieved,
+    we check that it is the correct request
+    (checking the request event name) and check that the request was successful.
+    If all checks are good, we request the nicknames of the credentials we obtained.
+</p>
+<p>
+    When the nicknames are retrieved,
+    we check that it is the correct request
+    (checking the request event name) and check that the request was successful.
+    If all checks are good, we iterate over the returned dictionary values and print them.
+    <img src="/mw_doc/image/request_player_credentials_for_friends_with_save_data_example.webp" alt="request player credentials for friends with save data example" class="expandable_img" loading="lazy"/>
+    TODO: I could not fully test this node graph at the time of writing.
+</p>
+
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Player Credential List</span> is the empty list,
+        <a href="?node=when_player_nickname_is_retrieved" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Player Nickname is Retrieved</a> still triggers.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Player Credential List</span> can have duplicate entries.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Player Credential List</span> can have invalid player credentials.
+        Invalid entries are removed.
+    </li>
+    <li>
+        This node appears to be able to retrieve the nickname of player
+        who has asynchronous interaction features disabled.
+        But more testing is needed.
+    </li>
+    <li>
+        There is a rate limit of roughly 1 request per 5 seconds.
+        <a href="?node=when_player_nickname_is_retrieved" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Player Nickname is Retrieved</a> will return <code>Too many requests</code>
+        and fail to retrieve the nicknames if the limit is hit.
+        More testing is needed to precisely determine the rate throttling behavior.
+    </li>
+</ul>
+
+<h2>Performance</h2>
+<p>
+    This node took ~25 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
+
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=when_player_nickname_is_retrieved" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Player Nickname is Retrieved</a>
+    </li>
+    <li>
+        <a href="?node=get_player_nickname" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Player Nickname</a>
+    </li>
+</ul>
+
+<h2>Credits</h2>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/R/request_player_nickname.md">See Edit History</a></p>
+    <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

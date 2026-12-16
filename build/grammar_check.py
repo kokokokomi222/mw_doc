@@ -11,27 +11,33 @@ IGNORED_MATCH = {
     ('get_entities_with_specified_prefab_on_the_field', 'MORFOLOGIK_RULE_EN_US', 'num_coins_left'),
     ('get_entity_type', 'KIND_OF_A', 'Returns the type of an entity'),
     ('get_specified_type_of_entities_on_the_field', 'MORFOLOGIK_RULE_EN_US', 'num_creatures_left'),
+    ('get_specified_waypoint_info', 'MORFOLOGIK_RULE_EN_US', 'of ith and i+1th'),
+    ('get_specified_waypoint_info', 'ORDINAL_NUMBER_SUFFIX', 'of ith and i+1th'),
+    ('get_the_number_of_waypoints_in_the_global_path', 'MORFOLOGIK_RULE_EN_US', 'of ith and i+1th'),
+    ('get_the_number_of_waypoints_in_the_global_path', 'ORDINAL_NUMBER_SUFFIX', 'of ith and i+1th'),
     ('logical_and_operation', 'MORFOLOGIK_RULE_EN_US', 'veri'),
     ('logical_or_operation', 'MORFOLOGIK_RULE_EN_US', 'veri'),
     ('multiplication', 'PRP_MD_NN', 'can also underflow'),
     ('print_string', 'NON_STANDARD_WORD', 'two "Print String"s'),
     ('query_control_motion_devices_current_movement_parameters', 'DASH_RULE', '20.00 - 8.00'),
     ('query_server_time_zone', 'COMMA_PARENTHESIS_WHITESPACE', 'TW,HK,MO'),
-    ('read_by_bit', 'EN_UNPAIRED_QUOTES', '""a"-th bit"'),
-    ('read_by_bit', 'MORFOLOGIK_RULE_EN_US', '""a"-th bit"'),
-    ('read_by_bit', 'EN_UNPAIRED_QUOTES', '""b"-th bit"'),
-    ('read_by_bit', 'MORFOLOGIK_RULE_EN_US', '""b"-th bit"'),
+    ('request_random_mirrored_save', 'OTHER_OTHERS', 'shared with other mirrored save retrieval nodes'),
+    ('request_random_mirrored_save_in_corresponding_primary_key_range', 'OTHER_OTHERS', 'shared with other mirrored save retrieval nodes'),
+    ('request_specified_player_mirrored_save', 'OTHER_OTHERS', 'shared with other mirrored save retrieval nodes'),
     ('switch_current_interface_layout', 'NOUN_VERB_CONFUSION', "back to layout A"),
     ('weighted_random', 'I_LOWERCASE', 'this node outputting i is'),
     ('when_hp_is_recovered', 'A_INFINITIVE', 'a heal overflows'),
     ('when_initiating_hp_recovery', 'A_INFINITIVE', 'a heal overflows'),
+    ('when_mirrored_save_is_retrieved', 'UPPERCASE_SENTENCE_START', 'and the result'),
     ('when_player_teleport_completes', 'SUBJECT_VERB_AGREEMENT_PLURAL', 'teleport is finished'),
-    ('write_by_bit', 'EN_UNPAIRED_QUOTES', '""a"-th bit"'),
-    ('write_by_bit', 'MORFOLOGIK_RULE_EN_US', '""a"-th bit"'),
-    ('write_by_bit', 'EN_UNPAIRED_QUOTES', '""b"-th bit"'),
-    ('write_by_bit', 'MORFOLOGIK_RULE_EN_US', '""b"-th bit"'),
+    ('when_unit_status_ends', 'COMMA_PARENTHESIS_WHITESPACE', '"Remove Unit Status", ., No'),
     ('write_by_bit', 'UPPERCASE_SENTENCE_START', 'where "n" is'),
     ('write_by_bit', 'MORFOLOGIK_RULE_EN_US', 'Da Spud Lord'),
+    (None, 'EN_UNPAIRED_QUOTES', '""a"-th bit"'),
+    (None, 'MORFOLOGIK_RULE_EN_US', '""a"-th bit"'),
+    (None, 'EN_UNPAIRED_QUOTES', '""b"-th bit"'),
+    (None, 'MORFOLOGIK_RULE_EN_US', '""b"-th bit"'),
+    (None, 'UPPERCASE_SENTENCE_START', 'and many more'),
 }
 CUSTOM_WORDS = [
     'Miliastra',
@@ -53,6 +59,9 @@ CUSTOM_WORDS = [
     'Koko',
     "Veneficus",
     "Mechanicus",
+    'Darkwing',
+    'Mitachurl',
+    'Shieldwall',
 
     'anemo',
     'geo',
@@ -72,8 +81,15 @@ CUSTOM_WORDS = [
     'sqrt',
     'collidability',
     'climbability',
-    "hitbox",
-    "hurtbox",
+    'hitbox',
+    'hurtbox',
+    'arcsine',
+    'arccosine',
+    'arctangent',
+    'arcsin',
+    'arccos',
+    'arctan',
+    'nameplate',
 ]
 ltp_tool = ltp.LanguageTool('en-US', new_spellings=CUSTOM_WORDS)
 
@@ -88,7 +104,11 @@ def check_spell(html_file_path:str) -> int:
         if match.rule_id in IGNORED_RULES:
             return False
         for slug, rule, sample in IGNORED_MATCH:
-            if slug in html_file_path and match.rule_id == rule and sample in match.context:
+            if (
+                (slug is None or slug in html_file_path) and 
+                match.rule_id == rule and 
+                sample in match.context
+            ):
                 return False
         return True
 

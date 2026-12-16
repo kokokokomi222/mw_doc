@@ -1,33 +1,94 @@
 <h1 class="query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Query Node"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Current Creation's Patrol Template</h1>
 <p>
-     Returns the Patrol Template information of the specified Creation Entity
+    Gets the patrol template, patrol path, and the next waypoint of a creation.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Creation Entity</span> (Entity) - Runtime Creation Entity
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Creation Entity</span> (Entity) - Creation entity.
     </li>
 </ul>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Patrol Template ID</span> (Integer) - The Patrol Template ID currently active on this Creation
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Patrol Template ID</span> (Integer) - ID of the current patrol template of the creation. e.g. <code>1</code>
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Path Index</span> (Integer) - The Path ID referenced by the Creation's currently active Patrol Template
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Path Index</span> (Integer) - ID of the path used by the current patrol template of the creation, as defined in Path Management. e.g. <code>1073741825</code>
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Target Waypoint Index</span> (Integer) - The Waypoint ID the Creation will move to next
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Target Waypoint Index</span> (Integer) - Index of the waypoint the creation is moving toward. This is 1-indexed, i.e. the first waypoint is indexed as 1.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    A creation's behavior can be configured for when the creation is not in battle.
+    The creation can stand in the place, wander around in a small sphere, or patrol a specified path.
+    This patrolling behavior can be configured in the creation's Standard Settings component
+    <img src="/mw_doc/image/creation_not_in_battle_behavior_config.webp" alt="creation not in battle behavior config" class="expandable_img" loading="lazy"/>
+</p>
+<p>
+    This node lets you query the information about the creation's patrol.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we have a node graph mounted on a patrolling creation.
+    We print the distance to the next waypoint from the creation,
+    when the tab is selected on the creation,
+    <img src="/mw_doc/image/get_current_creations_patrol_template_example.webp" alt="get current creations patrol template example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Creation Entity</span> is not a character, creation, or object entity,
+        this node raises "Entity does not exist" error, which can be misleading,
+        and returns <code>0</code>, <code>0</code>, <code>0</code>.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Creation Entity</span> is a character or object entity,
+        this node raises "Entity component does not exist" error,
+        and returns <code>0</code>, <code>0</code>, <code>0</code>.
+        Note that this error is not consistent with <a href="?node=switch_creation_patrol_template" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Switch Creation Patrol Template</a>.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Creation Entity</span>'s "Not In Battle Behavior" is not set as "Patrolling",
+        this node raises "Entity component does not exist" error,
+        and returns <code>0</code>, <code>0</code>, <code>0</code>.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Creation Entity</span> is not currently in patrol,
+        this node returns <code>0</code>, <code>0</code>, <code>0</code>.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~2 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=switch_creation_patrol_template" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Switch Creation Patrol Template</a>
+    </li>
+    <li>
+        <a href="?node=when_creation_reaches_patrol_waypoint" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Creation Reaches Patrol Waypoint</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/G/get_current_creations_patrol_template.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

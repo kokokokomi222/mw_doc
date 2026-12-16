@@ -1,30 +1,128 @@
-<h1 class="query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Query Node"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> List of Slot IDs Querying Unit Status</h1>
+<h1 class="query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Query Node"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Query Unit Status Slot ID List</h1>
 <p>
-     Searches the list of all Slot IDs for the Unit Status with the specified Config ID on the Target Entity
+    Gets the list of slot IDs of a unit status.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Query Target Entity</span> (Entity) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Query Target Entity</span> (Entity) - Entity that has the unit status.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Unit Status Config ID</span> (Config ID) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Unit Status Config ID</span> (Config ID) - Configuration ID of the unit status. e.g. <code>1077936129</code>
     </li>
 </ul>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Slot ID List</span> (Integer List) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Slot ID List</span> (Integer List) - List of slot IDs of the unit status. e.g. <code>[1, 2, 3]</code>
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Unit status is a set of effects that can be applied to entity.
+    Unit status effects can adjust various combat related values for the entity,
+    and they can do various other functions like
+</p>
+<ul>
+    <li>
+        Making entity invisible
+    </li>
+    <li>
+        Repeating skill on timer
+    </li>
+    <li>
+        Making complex creations levitate
+    </li>
+    <li>
+        Disabling character movement
+    </li>
+    <li>
+        Locking HP
+    </li>
+    <li>
+        Putting characters and creations in struggle state
+    </li>
+    <li>
+        Adjusting jump ability
+    </li>
+    <li>
+        Giving a shield
+    </li>
+    <li>
+        Showing outline effect
+    </li>
+</ul>
+<p>
+    and many more.
+</p>
+<p>
+    Use this node to get all slot IDs of a unit status.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we print the applier and the stack count
+    for each of the slot on the entity.
+    <img src="/mw_doc/image/query_unit_status_statcks_by_slot_id_example.webp" alt="query unit status statcks by slot id example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        This node was renamed from "List of Slot IDs Querying Unit Status",
+        making the name of this node more consistent with others.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Query Target Entity</span> does not exist,
+        this node raises "Entity does not exist" error,
+        and returns the empty list.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Query Target Entity</span> is a stage or player entity,
+        this node raises "Entity component does not exist" error,
+        and returns the empty list.
+    </li>
+    <li>
+        If there is no unit status with <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Unit Status Config ID</span>
+        on <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Query Target Entity</span>, this node returns the empty list.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~2 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=add_unit_status" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Add Unit Status</a>
+    </li>
+    <li>
+        <a href="?node=remove_unit_status" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Remove Unit Status</a>
+    </li>
+    <li>
+        <a href="?node=query_if_entity_has_unit_status" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Query If Entity Has Unit Status</a>
+    </li>
+    <li>
+        <a href="?node=query_unit_status_applier_by_slot_id" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Query Unit Status Applier by Slot ID</a>
+    </li>
+    <li>
+        <a href="?node=query_unit_status_stacks_by_slot_id" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Query Unit Status Stacks by Slot ID</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/L/list_of_slot_ids_querying_unit_status.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

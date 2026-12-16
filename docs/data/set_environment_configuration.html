@@ -1,29 +1,99 @@
 <h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Environment Configuration</h1>
 <p>
-     Apply the specified Environment Configuration to the designated player. Takes effect immediately upon execution
+    Applies environment configuration to players.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Environment Config Index</span> (Integer) - Identifier for this Environment Configuration
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Environment Config Index</span> (Integer) - ID of an environment configuration. e.g. <code>1186988033</code>
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Player List</span> (Entity List) - Applies only to Players in the specified list
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Player List</span> (Entity List) - List of players to apply the environment configuration for.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Enable Weather Config</span> (Boolean) - Set to True to enable
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Enable Weather Config</span> (Boolean) - <code>Yes</code> to enable the weather.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Weather Config Index</span> (Integer) - The Weather Configuration matching this ID will take effect. If the ID does not exist, nothing happens
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Weather Config Index</span> (Integer) - ID of the weather. e.g. <code>1</code>
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Environment can be set to change
+</p>
+<ul>
+    <li>
+        Global lighting
+    </li>
+    <li>
+        Sky color
+    </li>
+    <li>
+        Appearance and behavior of sun, moon, stars, galaxy, and clouds
+    </li>
+    <li>
+        Light sources
+    </li>
+    <li>
+        Weather (as of version 7.2, only fogs)
+    </li>
+</ul>
+<p>
+    It can be configured in the terrain editor.
+    <img src="/mw_doc/image/environment_config.webp" alt="environment config" class="expandable_img" loading="lazy"/>
+</p>
+<p>
+    Use this node to apply environment configuration to players.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we set environment configuration to all players on the field
+    when the tab is selected.
+    Weather with ID 1 will be enabled.
+    <img src="/mw_doc/image/set_environment_configuration_example.webp" alt="set environment configuration example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Environment Config Index</span> is not an ID for an environment configuration,
+        this node is no-op.
+    </li>
+    <li>
+        If an entity in <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Player List</span> is not a player entity,
+        this node raises "Entity does not exist" error,
+        but this node still functions correctly
+        for the player entities in <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Player List</span>.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Enable Weather Config</span> is <code>No</code>,
+        weather is not enabled and <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Weather Config Index</span> can be any value.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Enable Weather Config</span> is <code>Yes</code>
+        and <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Weather Config Index</span> is not an ID of a weather,
+        then this node is no-op.
+        In particular, the environment configuration is not applied, not just weather.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~3 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/S/set_environment_configuration.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

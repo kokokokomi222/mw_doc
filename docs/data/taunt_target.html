@@ -1,23 +1,113 @@
 <h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Taunt Target</h1>
 <p>
-     Available only in Custom Aggro Mode Make the Taunter Entity taunt the specified Target Entity
+    <div class="beyond_mode_only"><img src="/mw_doc/beyond_mode.webp" alt="Beyond Mode"><p>This server node is only available in <span class="emphasis">Beyond Mode</span>.</p></div>
+</p>
+<p>
+    Taunts an aggro owner.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Taunter Entity</span> (Entity) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Taunter Entity</span> (Entity) - Entity that taunts the aggro owner.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> (Entity) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> (Entity) - Aggro owner entity that is getting taunted.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    This node only works in custom aggro mode,
+    which can be configured from stage setting.
+    Custom aggro lets you control targeting behavior for creatures and objects.
+    In default aggro mode, none of the custom aggro nodes work.
+    <img src="/mw_doc/image/custom_aggro_config.webp" alt="custom aggro config" class="expandable_img" loading="lazy"/>
+    See <a class="outbound_link" href="https://act.hoyoverse.com/ys/ugc/tutorial/detail/mhw9ut96q96y">aggro configuration</a>
+    for more detail and vocabulary on custom aggro mode.
+</p>
+<p>
+    Use this node to taunt an aggro owner.
+    Taunting an aggro owner sets the aggro value high enough that
+    the taunted entity's aggro target will change to the taunting entity.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we have a skill that signals the server node graph with the character entity.
+    We iterate over all creatures that are within 10 meters of the character.
+    The character taunts all those creatures in the range, becoming the creatures' aggro target.
+    <img src="/mw_doc/image/taunt_target_example.webp" alt="taunt target example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        If the stage is in default aggro mode,
+        this node raises "Entity component does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Taunter Entity</span> is not a character, creature, or object entity,
+        this node raises "Entity does not exist" error, which can be misleading.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> is not a character, creature, or object entity,
+        this node raises "Entity does not exist" error, which can be misleading.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> is not an aggro owner
+        (such as object entity with aggro record disabled or character entity),
+        this node raises "Entity component does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Taunter Entity</span> is already the aggro target of <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span>,
+        this node is no-op.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> is not in battle,
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Taunter Entity</span> gets 1 aggro value in <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span>'s aggro list,
+        and <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> will enter the battle.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> is in battle,
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Taunter Entity</span>'s aggro value in <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span>'s aggro list
+        is set to <code>(current aggro target's aggro value) * (aggro transfer multiplier)</code>,
+        rounded up to the nearest integer. <br>
+        Because floating point arithmetic is not precise,
+        the resulting number may be higher than expected.
+        For example, if the current aggro target has aggro value of <code>300</code>,
+        the new taunter will get the aggro value of <code>360</code> with aggro transfer multiplier of <code>1.2</code>.
+        But if the current aggro target has aggro value of <code>200</code>,
+        the new taunter will get the aggro value of <code>241</code>, not <code>240</code>.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~3 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=set_the_aggro_value_of_specified_entity" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set the Aggro Value of Specified Entity</a>
+    </li>
+    <li>
+        <a href="?node=when_aggro_target_changes" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Aggro Target Changes</a>
+    </li>
+    <li>
+        <a href="?node=get_the_aggro_target_of_the_specified_entity" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get the Aggro Target of the Specified Entity</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/T/taunt_target.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

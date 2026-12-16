@@ -1,26 +1,179 @@
 <h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set the Preset Status Value of the Complex Creation</h1>
 <p>
-     You can set the preset state value for a specified preset state index of a complex creation.
+    Sets the preset status of a complex creation.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> (Entity) - Only applies to complex creations
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> (Entity) - Complex creation entity to set the preset status for.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Preset Status Index</span> (Integer) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Preset Status Index</span> (Integer) - Preset status ID, as seen in the details panel in the editor. e.g. <code>100050110</code>
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Preset Status Value</span> (Integer) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Preset Status Value</span> (Integer) - Value to set the preset status to. e.g. <code>1</code>
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Some complex creations come with built-in preset status.
+    These are different states that the model can be in
+    (e.g. a ruin grader can be in kneeling pose)
+    and transitioning animation is shown when preset state changes.
+    This node sets the preset status value.
+</p>
+<p>
+    Use <a href="?node=set_preset_status" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Preset Status</a> instead for objects.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we have a Snow-Winged Goose complex creation entity
+    that has two preset status states:
+    <code>1</code> for standing and <code>2</code> for crouched.
+    <img src="/mw_doc/image/complex_creation_preset_status_config.webp" alt="complex creation preset status config" class="expandable_img" loading="lazy"/>
+    When the tab is selected, we set the preset status,
+    which has the ID <code>100060250</code>, to <code>2</code>.
+    This gets the goose to crouch down.
+    <img src="/mw_doc/image/set_the_preset_status_value_of_the_complex_creation_example.webp" alt="set the preset status value of the complex creation example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> is not a creation,
+        this node raises "Entity does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> does not have a preset status, this node is no-op.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Preset Status Index</span> does not have a preset status, this node is no-op.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Preset Status Value</span> is out of range, this node is no-op.
+    </li>
+    <li>
+        There are only 8 complex creations that have a preset status as of version 7.2.
+        <table><tbody>
+          <tr>
+              <th>Model Name</th>
+              <th>Model ID</th>
+              <th>Preset Status Index</th>
+              <th>Preset Status Values</th>
+          </tr>
+          <tr>
+              <td>Hilichurl Fighter</td>
+              <td>30007001</td>
+              <td>100070010</td>
+              <td>
+                  1 - Right hand clenched <br>
+                  2 - Right hand opened
+              </td>
+          </tr>
+          <tr>
+              <td>Pyro Hilichurl Shooter</td>
+              <td>30006001</td>
+              <td>100060010</td>
+              <td>
+                  1 - Holding a weapon with two hands <br>
+                  2 - Arms dropped
+              </td>
+          </tr>
+          <tr>
+              <td>Wooden Shieldwall Mitachurl</td>
+              <td>30006005</td>
+              <td>100060050</td>
+              <td>
+                  1 - Turned to side in a fighting stance <br>
+                  2 - Standing straight
+              </td>
+          </tr>
+          <tr>
+              <td>Blazing Axe Mitachurl</td>
+              <td>30005002</td>
+              <td>100050020</td>
+              <td>
+                  1 - Standing straight <br>
+                  2 - Slightly crouched
+              </td>
+          </tr>
+          <tr>
+              <td>Ruin Grader</td>
+              <td>30005011</td>
+              <td>100050110</td>
+              <td>
+                  1 - Standing straight <br>
+                  2 - Kneeling on right leg <br>
+                  3 - Kneeling on left leg
+              </td>
+          </tr>
+          <tr>
+              <td>Floating Hydro Fungus</td>
+              <td>30006021</td>
+              <td>100060210</td>
+              <td>
+                  1 - On ground <br>
+                  2 - Floating
+              </td>
+          </tr>
+          <tr>
+              <td>Floating Hydro Fungus</td>
+              <td>30006021</td>
+              <td>100060211</td>
+              <td>
+                  1 - Default <br>
+                  2 - Glowing <br>
+                  3 - Darkened
+              </td>
+          </tr>
+          <tr>
+              <td>Snow-Winged Goose</td>
+              <td>30006025</td>
+              <td>100060250</td>
+              <td>
+                  1 - standing <br>
+                  2 - crouched or swimming
+              </td>
+          </tr>
+          <tr>
+              <td>Darkwing Goose</td>
+              <td>30006026</td>
+              <td>100060260</td>
+              <td>
+                  1 - standing <br>
+                  2 - crouched or swimming
+              </td>
+          </tr>
+        </tbody></table>
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~4 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=get_the_preset_status_value_of_the_complex_creation" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get the Preset Status Value of the Complex Creation</a>
+    </li>
+    <li>
+        <a href="?node=when_complex_creation_preset_status_changes" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Complex Creation Preset Status Changes</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/S/set_the_preset_status_value_of_the_complex_creation.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

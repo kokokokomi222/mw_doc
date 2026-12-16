@@ -1,0 +1,105 @@
+<h1 class="query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Query Node"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Retrieve Object Model Parameters</h1>
+<p>
+    <div class="early_info"><img src="/mw_doc/early_info.webp" alt="Early Info"><p>This documentation was published soon after the release of this node. Some of the information may be inaccurate. <a href="https://forms.gle/SEe61aTg6L3Am65B9">Let me know</a> if you find something wrong.</p></div>
+</p>
+<p>
+    Gets custom material properties.
+</p>
+
+<h2>Input Parameters</h2>
+<ul>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> (Entity) - Entity to get the custom material properties from.
+    </li>
+</ul>
+
+<h2>Output Values</h2>
+<ul>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Enable Custom Model Parameters?</span> (Boolean) - <code>Yes</code> if custom model properties are enabled for the entity
+    </li>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Parameter Application Type</span> (Enumeration) - One of <code>Override</code> or <code>Additive</code>, but it can also return <code>Empty enumeration</code>.
+    </li>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Metallic (%)</span> (Floating Point Numbers) - How metallic the custom material is. <code>0.0</code> for not metallic, and <code>100.0</code> for fully metallic.
+    </li>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Smoothness (%)</span> (Floating Point Numbers) - How smooth the metallic material is. <code>0.0</code> for most rough, and <code>100.0</code> for most smooth.
+    </li>
+</ul>
+
+<h2>Usage</h2>
+<p>
+    Version 7.3 introduced custom material properties,
+    which can be set how metal and smooth the material is.
+    <img src="/mw_doc/image/custom_material_parameter_config.webp" alt="custom material parameter config" class="expandable_img" loading="lazy"/>
+    See <a href="?node=edit_object_model_parameters" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Edit Object Model Parameters</a> for details on 
+    how this affects the visual appearance.
+</p>
+<p>
+    Use this node to get the properties for the custom material of an entity.
+</p>
+
+<h2>Example</h2>
+<p>
+    In this example, we follow from the example in <a href="?node=edit_object_model_parameters" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Edit Object Model Parameters</a>.
+    When the tab is selected, we check whether this object
+    has the custom material properties enables,
+    and whether the metallic value is equal to 70%.
+    If both are true, we show a text bubble on this object.
+    <img src="/mw_doc/image/retrieve_object_model_parameters_example.webp" alt="retrieve object model parameters example" class="expandable_img" loading="lazy"/>
+</p>
+
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> does not exist,
+        this node raises "Entity does not exist" error
+        and returns <code>No</code>, <code>Empty enumeration</code>, <code>0</code>, <code>0</code>.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> is not an object entity,
+        this node raises "Entity does not exist" error, which is misleading,
+        and returns <code>No</code>, <code>Empty enumeration</code>, <code>0</code>, <code>0</code>.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> is an object entity
+        but does not have custom model properties available;
+        such as Normal Cube (model ID 20001875), Block Figure (model ID 20005071)
+        Adult Male (model ID 10010030), or Empty Model;
+        this node returns <code>No</code>, <code>Empty enumeration</code>, <code>0</code>, <code>0</code>.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> was never configured for custom material properties,
+        this node returns <code>No</code>, <code>Empty enumeration</code>, <code>0</code>, <code>0</code>.
+    </li>
+    <li>
+        Even when <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> has "Enable Custom Material Properties" disabled,
+        this node can output the property values that were previously configured before disabling.
+    </li>
+</ul>
+
+<h2>Performance</h2>
+<p>
+    This node took ~3 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
+
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=edit_object_model_parameters" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Edit Object Model Parameters</a>
+    </li>
+</ul>
+
+<h2>Credits</h2>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/R/retrieve_object_model_parameters.md">See Edit History</a></p>
+    <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

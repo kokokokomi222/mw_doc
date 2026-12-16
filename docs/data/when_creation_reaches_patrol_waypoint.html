@@ -1,35 +1,91 @@
 <h1 class="event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Event Node"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Creation Reaches Patrol Waypoint</h1>
 <p>
-     When the Send Node Graph Event on Arrival option is enabled for a waypoint in the Patrol template, a Node Graph Event is triggered once the specified conditions are met This Node Graph Event can only be received by the creation's node graph
+    Triggers when a creation reaches a patrol waypoint.
 </p>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Creation Entity</span> (Entity) - Runtime Creation Entity
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Creation Entity</span> (Entity) - Creation entity that reached a patrol waypoint.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Creation GUID</span> (GUID) - The GUID of the Creation. If it was not an initially placed Creation, the output is empty
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Creation GUID</span> (GUID) - GUID of the above entity. <code>0</code> if dynamically created.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Current Patrol Template ID</span> (Integer) - The Patrol Template ID currently active on this Creation
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Current Patrol Template ID</span> (Integer) - ID of the current patrol template of the creation. e.g. <code>1</code>
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Current Path Index</span> (Integer) - The Path ID referenced by the Creation's currently active Patrol Template
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Current Path Index</span> (Integer) - ID of the path used by the current patrol template of the creation, as defined in Path Management. e.g. <code>1073741825</code>
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Current Reached Waypoint ID</span> (Integer) - The Waypoint ID the Creation has currently reached
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Current Reached Waypoint ID</span> (Integer) - Index of the waypoint the creation reached. This is 1-indexed, i.e. the first waypoint is indexed as 1.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Next Waypoint ID</span> (Integer) - The Waypoint ID the Creation will move to next
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Next Waypoint ID</span> (Integer) - Index of the waypoint the creation is moving toward next. This is 1-indexed, i.e. the first waypoint is indexed as 1.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    A creation's behavior can be configured for when the creation is not in battle.
+    The creation can stand in the place, wander around in a small sphere, or patrol a specified path.
+    This patrolling behavior can be configured in the creation's Standard Settings component
+    <img src="/mw_doc/image/creation_not_in_battle_behavior_config.webp" alt="creation not in battle behavior config" class="expandable_img" loading="lazy"/>
+</p>
+<p>
+    Use this node to listen to the event when the creation reaches a patrol waypoint.
+    The "Notify Node Graph on arrival" must be enabled for this node to trigger.
+    <img src="/mw_doc/image/patrol_waypoint_notify_config.webp" alt="patrol waypoint notify config" class="expandable_img" loading="lazy"/>
+    This node must be mounted on the creation.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we have a node graph mounted on a patrolling creation.
+    We print the distance to the next waypoint from the creation,
+    when the creation reaches a waypoint in its patrol.
+    <img src="/mw_doc/image/when_creation_reaches_patrol_waypoint_example.webp" alt="when creation reaches patrol waypoint example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Event Source Entity</span> and <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Event Source GUID</span> may not be the same as the self entity,
+        if it was forwarded by <a href="?node=forwarding_event" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Forwarding Event</a>.
+    </li>
+    <li>
+        This node does not trigger if "Notify Node Graph on arrival" is not enabled on the waypoint. See the usage section above.
+    </li>
+    <li>
+        If the patrol template is configured as "One-Way"
+        and this node triggered at the last waypoint,
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Next Waypoint ID</span> returns <code>0</code>.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~8 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=switch_creation_patrol_template" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Switch Creation Patrol Template</a>
+    </li>
+    <li>
+        <a href="?node=get_current_creations_patrol_template" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Current Creation's Patrol Template</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/W/when_creation_reaches_patrol_waypoint.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

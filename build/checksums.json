@@ -440,9 +440,9 @@
         "date": "2026-10-20"
     },
     "add_unit_status": {
-        "written": false,
-        "checksum": 1763018026,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2146683609,
+        "date": "2026-12-15"
     },
     "add_unit_tag_to_entity": {
         "written": false,
@@ -465,19 +465,19 @@
         "date": "2026-11-04"
     },
     "arccosine_function": {
-        "written": false,
-        "checksum": 2681389351,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 359162198,
+        "date": "2026-12-15"
     },
     "arcsine_function": {
-        "written": false,
-        "checksum": 3574765625,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1252923477,
+        "date": "2026-12-15"
     },
     "arctangent_function": {
-        "written": false,
-        "checksum": 3651766320,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3290133249,
+        "date": "2026-12-15"
     },
     "arithmetic_square_root_operation": {
         "written": false,
@@ -565,9 +565,9 @@
         "date": "2026-10-20"
     },
     "clear_specified_targets_aggro_list": {
-        "written": false,
-        "checksum": 488255224,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3236300749,
+        "date": "2026-12-15"
     },
     "clear_unit_tags_from_entity": {
         "written": false,
@@ -595,9 +595,9 @@
         "date": "2026-02-22"
     },
     "cosine_function": {
-        "written": false,
-        "checksum": 3701199171,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 183525525,
+        "date": "2026-12-15"
     },
     "create_dictionary": {
         "written": true,
@@ -620,9 +620,9 @@
         "date": "2026-11-04"
     },
     "degrees_to_radians": {
-        "written": false,
-        "checksum": 51356032,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 11651653,
+        "date": "2026-12-15"
     },
     "delete_character_skill_by_id": {
         "written": false,
@@ -665,9 +665,9 @@
         "date": "2026-02-22"
     },
     "get_aggro_list_of_creation_in_default_mode": {
-        "written": false,
-        "checksum": 2710178992,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1828649076,
+        "date": "2026-12-15"
     },
     "get_all_basic_items_from_inventory": {
         "written": false,
@@ -720,14 +720,14 @@
         "date": "2026-02-22"
     },
     "get_creations_current_target": {
-        "written": false,
-        "checksum": 761603017,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3577937867,
+        "date": "2026-12-15"
     },
     "get_creation_attribute": {
-        "written": false,
-        "checksum": 7725613,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3799428437,
+        "date": "2026-12-15"
     },
     "get_currently_active_entity_deployment_groups": {
         "written": false,
@@ -735,9 +735,9 @@
         "date": "2026-02-22"
     },
     "get_current_creations_patrol_template": {
-        "written": false,
-        "checksum": 409152381,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 326575620,
+        "date": "2026-12-15"
     },
     "get_current_global_timer_time": {
         "written": true,
@@ -865,9 +865,9 @@
         "date": "2026-02-22"
     },
     "get_list_of_entities_owned_by_the_entity": {
-        "written": false,
-        "checksum": 821379160,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1033663126,
+        "date": "2026-12-15"
     },
     "get_list_of_keys_from_dictionary": {
         "written": true,
@@ -875,14 +875,14 @@
         "date": "2026-10-20"
     },
     "get_list_of_owners_that_have_the_target_as_their_aggro_target": {
-        "written": false,
-        "checksum": 1004775714,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2411661034,
+        "date": "2026-12-15"
     },
     "get_list_of_owners_who_have_the_target_in_their_aggro_list": {
-        "written": false,
-        "checksum": 2715011286,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3226822365,
+        "date": "2026-12-15"
     },
     "get_list_of_player_entities_on_the_field": {
         "written": true,
@@ -910,9 +910,9 @@
         "date": "2026-02-22"
     },
     "get_owner_entity": {
-        "written": false,
-        "checksum": 134241248,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 4224031028,
+        "date": "2026-12-15"
     },
     "get_players_current_ui_layout": {
         "written": true,
@@ -945,9 +945,9 @@
         "date": "2026-11-04"
     },
     "get_player_nickname": {
-        "written": false,
-        "checksum": 3307552664,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 27703315,
+        "date": "2026-12-15"
     },
     "get_player_ranking_info": {
         "written": false,
@@ -995,19 +995,19 @@
         "date": "2026-02-28"
     },
     "get_specified_waypoint_info": {
-        "written": false,
-        "checksum": 1766004042,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 4139050749,
+        "date": "2026-12-15"
     },
     "get_the_aggro_list_of_the_specified_entity": {
-        "written": false,
-        "checksum": 1874547023,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3791074814,
+        "date": "2026-12-15"
     },
     "get_the_aggro_target_of_the_specified_entity": {
-        "written": false,
-        "checksum": 3750532658,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 736890218,
+        "date": "2026-12-15"
     },
     "get_the_currently_active_scan_tag_config_id": {
         "written": false,
@@ -1020,14 +1020,14 @@
         "date": "2026-04-04"
     },
     "get_the_number_of_waypoints_in_the_global_path": {
-        "written": false,
-        "checksum": 1079551056,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3602673997,
+        "date": "2026-12-15"
     },
     "get_the_preset_status_value_of_the_complex_creation": {
-        "written": false,
-        "checksum": 3946204282,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2761960004,
+        "date": "2026-12-15"
     },
     "greater_than": {
         "written": false,
@@ -1125,9 +1125,9 @@
         "date": "2026-02-22"
     },
     "list_of_slot_ids_querying_unit_status": {
-        "written": false,
-        "checksum": 714636554,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3875443808,
+        "date": "2026-12-15"
     },
     "logarithm_operation": {
         "written": false,
@@ -1250,9 +1250,9 @@
         "date": "2026-10-20"
     },
     "query_entity_by_guid": {
-        "written": false,
-        "checksum": 3032566174,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 31057908,
+        "date": "2026-12-15"
     },
     "query_entity_faction": {
         "written": true,
@@ -1275,14 +1275,14 @@
         "date": "2026-10-20"
     },
     "query_global_aggro_transfer_multiplier": {
-        "written": false,
-        "checksum": 3105042416,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 37935114,
+        "date": "2026-12-15"
     },
     "query_guid_by_entity": {
-        "written": false,
-        "checksum": 3922875824,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1214159521,
+        "date": "2026-12-15"
     },
     "query_if_achievement_is_completed": {
         "written": false,
@@ -1305,9 +1305,9 @@
         "date": "2026-10-20"
     },
     "query_if_entity_has_unit_status": {
-        "written": false,
-        "checksum": 385074069,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 655852651,
+        "date": "2026-12-15"
     },
     "query_if_entity_is_on_the_field": {
         "written": true,
@@ -1320,9 +1320,9 @@
         "date": "2026-03-08"
     },
     "query_if_specified_entity_is_in_combat": {
-        "written": false,
-        "checksum": 745925594,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 887386656,
+        "date": "2026-12-15"
     },
     "query_inventory_shop_item_sales_info": {
         "written": false,
@@ -1365,29 +1365,29 @@
         "date": "2026-02-22"
     },
     "query_the_aggro_multiplier_of_the_specified_entity": {
-        "written": false,
-        "checksum": 2425437115,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 109780208,
+        "date": "2026-12-15"
     },
     "query_the_aggro_value_of_the_specified_entity": {
-        "written": false,
-        "checksum": 448525199,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 4166474556,
+        "date": "2026-12-15"
     },
     "query_unit_status_applier_by_slot_id": {
-        "written": false,
-        "checksum": 774825407,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 319841252,
+        "date": "2026-12-15"
     },
     "query_unit_status_stacks_by_slot_id": {
-        "written": false,
-        "checksum": 2023929144,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1381017196,
+        "date": "2026-12-15"
     },
     "radians_to_degrees": {
-        "written": false,
-        "checksum": 1180568649,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2384781713,
+        "date": "2026-12-15"
     },
     "random_deck_selector_selection_list": {
         "written": false,
@@ -1455,14 +1455,14 @@
         "date": "2026-10-20"
     },
     "remove_target_entity_from_aggro_list": {
-        "written": false,
-        "checksum": 1549180996,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 517857890,
+        "date": "2026-12-15"
     },
     "remove_unit_status": {
-        "written": false,
-        "checksum": 3053094358,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3311664964,
+        "date": "2026-12-15"
     },
     "remove_unit_tag_from_entity": {
         "written": false,
@@ -1545,9 +1545,9 @@
         "date": "2026-02-22"
     },
     "set_entity_active_nameplate": {
-        "written": false,
-        "checksum": 1737438000,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 21796621,
+        "date": "2026-12-15"
     },
     "set_entity_faction": {
         "written": true,
@@ -1555,9 +1555,9 @@
         "date": "2026-03-01"
     },
     "set_environment_configuration": {
-        "written": false,
-        "checksum": 2702135160,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2973405064,
+        "date": "2026-12-15"
     },
     "set_environment_time_passage_speed": {
         "written": true,
@@ -1715,14 +1715,14 @@
         "date": "2026-02-22"
     },
     "set_the_aggro_value_of_specified_entity": {
-        "written": false,
-        "checksum": 3040599410,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3671276197,
+        "date": "2026-12-15"
     },
     "set_the_preset_status_value_of_the_complex_creation": {
-        "written": false,
-        "checksum": 3941039069,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1739813122,
+        "date": "2026-12-15"
     },
     "set_ui_control_group_status": {
         "written": true,
@@ -1735,9 +1735,9 @@
         "date": "2026-02-22"
     },
     "sine_function": {
-        "written": false,
-        "checksum": 530218992,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3420396671,
+        "date": "2026-12-15"
     },
     "sort_dictionary_by_key": {
         "written": true,
@@ -1800,9 +1800,9 @@
         "date": "2026-11-04"
     },
     "switch_creation_patrol_template": {
-        "written": false,
-        "checksum": 3874722626,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2175753991,
+        "date": "2026-12-15"
     },
     "switch_current_interface_layout": {
         "written": true,
@@ -1840,14 +1840,14 @@
         "date": "2026-02-22"
     },
     "tangent_function": {
-        "written": false,
-        "checksum": 1190735769,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3866698633,
+        "date": "2026-12-15"
     },
     "taunt_target": {
-        "written": false,
-        "checksum": 736131744,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 4124205668,
+        "date": "2026-12-15"
     },
     "teleport_player": {
         "written": true,
@@ -1855,9 +1855,9 @@
         "date": "2026-03-08"
     },
     "toggle_entity_light_source": {
-        "written": false,
-        "checksum": 1586807185,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3768261703,
+        "date": "2026-12-15"
     },
     "trigger_loot_drop": {
         "written": false,
@@ -1865,9 +1865,9 @@
         "date": "2026-02-22"
     },
     "when_aggro_target_changes": {
-        "written": false,
-        "checksum": 881672780,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1944530286,
+        "date": "2026-12-15"
     },
     "when_all_players_characters_are_down": {
         "written": true,
@@ -1900,24 +1900,24 @@
         "date": "2026-11-04"
     },
     "when_complex_creation_preset_status_changes": {
-        "written": false,
-        "checksum": 337184801,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1541098292,
+        "date": "2026-12-15"
     },
     "when_creation_enters_combat": {
-        "written": false,
-        "checksum": 1733114923,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 4063176115,
+        "date": "2026-12-15"
     },
     "when_creation_leaves_combat": {
-        "written": false,
-        "checksum": 1816505133,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 182126942,
+        "date": "2026-12-15"
     },
     "when_creation_reaches_patrol_waypoint": {
-        "written": false,
-        "checksum": 3441469611,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 861232276,
+        "date": "2026-12-15"
     },
     "when_custom_shop_item_is_sold": {
         "written": false,
@@ -1930,9 +1930,9 @@
         "date": "2026-02-22"
     },
     "when_elemental_reaction_event_occurs": {
-        "written": false,
-        "checksum": 3007941567,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 600520513,
+        "date": "2026-12-15"
     },
     "when_entering_an_interruptible_state": {
         "written": true,
@@ -2040,14 +2040,14 @@
         "date": "2026-03-08"
     },
     "when_self_enters_combat": {
-        "written": false,
-        "checksum": 762051157,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2426368030,
+        "date": "2026-12-15"
     },
     "when_self_leaves_combat": {
-        "written": false,
-        "checksum": 644050259,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2647660712,
+        "date": "2026-12-15"
     },
     "when_selling_inventory_items_in_the_shop": {
         "written": false,
@@ -2060,9 +2060,9 @@
         "date": "2026-02-22"
     },
     "when_shield_is_attacked": {
-        "written": false,
-        "checksum": 3319859966,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3318348992,
+        "date": "2026-12-15"
     },
     "when_skill_node_is_called": {
         "written": false,
@@ -2110,14 +2110,14 @@
         "date": "2026-04-04"
     },
     "when_unit_status_changes": {
-        "written": false,
-        "checksum": 3052034977,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 979761122,
+        "date": "2026-12-15"
     },
     "when_unit_status_ends": {
-        "written": false,
-        "checksum": 4121288886,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 4210813772,
+        "date": "2026-12-15"
     },
     "write_by_bit": {
         "written": true,
@@ -2353,5 +2353,85 @@
         "written": true,
         "checksum": 3607272204,
         "date": "2026-11-03"
+    },
+    "check_player_wonderland_save_access_permissions": {
+        "written": true,
+        "checksum": 3040850795,
+        "date": "2026-12-15"
+    },
+    "edit_object_model_parameters": {
+        "written": true,
+        "checksum": 2909937653,
+        "date": "2026-12-15"
+    },
+    "get_target_player_credential": {
+        "written": true,
+        "checksum": 151772439,
+        "date": "2026-12-15"
+    },
+    "notification_send_result": {
+        "written": true,
+        "checksum": 599184811,
+        "date": "2026-12-15"
+    },
+    "request_player_credentials_for_friends_with_save_data": {
+        "written": true,
+        "checksum": 3230640017,
+        "date": "2026-12-15"
+    },
+    "request_player_nickname": {
+        "written": true,
+        "checksum": 2672603831,
+        "date": "2026-12-15"
+    },
+    "request_player_notifications": {
+        "written": true,
+        "checksum": 2280389636,
+        "date": "2026-12-15"
+    },
+    "request_random_mirrored_save": {
+        "written": true,
+        "checksum": 1793844303,
+        "date": "2026-12-15"
+    },
+    "request_random_mirrored_save_in_corresponding_primary_key_range": {
+        "written": true,
+        "checksum": 3802525328,
+        "date": "2026-12-15"
+    },
+    "request_send_player_notification": {
+        "written": true,
+        "checksum": 3240897301,
+        "date": "2026-12-15"
+    },
+    "request_specified_player_mirrored_save": {
+        "written": true,
+        "checksum": 3749760607,
+        "date": "2026-12-15"
+    },
+    "retrieve_object_model_parameters": {
+        "written": true,
+        "checksum": 3550123106,
+        "date": "2026-12-15"
+    },
+    "when_mirrored_save_is_retrieved": {
+        "written": true,
+        "checksum": 2768723705,
+        "date": "2026-12-15"
+    },
+    "when_player_credentials_for_friends_with_save_data_are_retrieved": {
+        "written": true,
+        "checksum": 3130987576,
+        "date": "2026-12-15"
+    },
+    "when_player_nickname_is_retrieved": {
+        "written": true,
+        "checksum": 3079243379,
+        "date": "2026-12-15"
+    },
+    "when_player_notification_is_retrieved": {
+        "written": true,
+        "checksum": 702773262,
+        "date": "2026-12-15"
     }
 }

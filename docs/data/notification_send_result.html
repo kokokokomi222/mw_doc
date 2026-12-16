@@ -1,0 +1,95 @@
+<h1 class="event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Event Node"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> Notification Send Result</h1>
+<p>
+    <div class="early_info"><img src="/mw_doc/early_info.webp" alt="Early Info"><p>This documentation was published soon after the release of this node. Some of the information may be inaccurate. <a href="https://forms.gle/SEe61aTg6L3Am65B9">Let me know</a> if you find something wrong.</p></div>
+</p>
+<p>
+    Triggers after asynchronous notification send request.
+</p>
+
+<h2>Output Values</h2>
+<ul>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Send Notification Request Event Name</span> (String) - Name of the notification request event.
+    </li>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Notification Send Result</span> (Enumeration) - One of <code>Sent successfully</code>, <code>Too many requests</code>, <code>Notification dropped due to full recipient queue</code>, <code>Result retrieval timed out</code>, <code>Failed to send</code>.
+    </li>
+</ul>
+
+<h2>Usage</h2>
+<p>
+    Version 7.3 introduced the ability to asynchronously send data to other players.
+    Data can be sent from one player to another,
+    even though the receiver is not currently online.
+</p>
+<p>
+    This node triggers after running <a href="?node=request_send_player_notification" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Request Send Player Notification</a>,
+    giving the result of the notification send request.
+</p>
+
+<h2>Example</h2>
+<p>
+    In this example, we send a notification to a player's friend
+    (credential stored in a custom variable of the player)
+    from the player that selected the tab.
+    The data in the notification are
+    the difficulty of the level <code>"easy"</code> and the score <code>1230</code>.
+</p>
+<p>
+    When the notifications are sent, we check that it is the correct request
+    (checking the request event name) and check that the request was successful.
+    If all checks are good, we print <code>"Notification sent!"</code>
+</p>
+<p>
+    <img src="/mw_doc/image/request_send_player_notification_example.webp" alt="request send player notification example" class="expandable_img" loading="lazy"/>
+    Also see the example in <a href="?node=request_player_notifications" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Request Player Notifications</a>
+    to learn how these notifications can be read.
+</p>
+
+<h2>Notes</h2>
+<ul>
+    <li>
+        Name of this node is inconsistent with other request event nodes.
+        "When Player Notification is Sent" may be a better name.
+    </li>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Notification Send Result</span> returns <code>Too many requests</code>
+        when roughly more than 10 notifications are made within 10 seconds.
+        More testing is needed to precisely determine the rate throttling behavior.
+    </li>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Notification Send Result</span> returns
+        <code>Notification dropped due to full recipient queue</code>
+        when the receiving player already has 50 notifications.
+        This limit is shared between different notification configurations and request event names.
+        Testing is needed to check whether this limit is also shared between different senders, but it probably is shared. <br>
+        Notification queue length limit can be modified in
+        Player Notification Data Management.
+        Maximum length must be between 1 and 50.
+        <img src="/mw_doc/image/player_notification_queue_length_limit_config.webp" alt="player notification queue length limit config" class="expandable_img" loading="lazy"/>
+    </li>
+</ul>
+
+<h2>Performance</h2>
+<p>
+    This node took ~1 unit to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
+
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=request_send_player_notification" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Request Send Player Notification</a>
+    </li>
+</ul>
+
+<h2>Credits</h2>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/N/notification_send_result.md">See Edit History</a></p>
+    <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

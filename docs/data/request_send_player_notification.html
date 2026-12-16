@@ -1,0 +1,139 @@
+<h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Request Send Player Notification</h1>
+<p>
+    <div class="early_info"><img src="/mw_doc/early_info.webp" alt="Early Info"><p>This documentation was published soon after the release of this node. Some of the information may be inaccurate. <a href="https://forms.gle/SEe61aTg6L3Am65B9">Let me know</a> if you find something wrong.</p></div>
+</p>
+<p>
+    Requests to send asynchronous notification to a player.
+</p>
+
+<h2>Input Parameters</h2>
+<ul>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Player Credential</span> (Player Credential) - Credential of a player to send the notification to.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Sender Player Entity</span> (Entity) - Player entity that is sending the notification.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Notification Content</span> (Structure) - Data to send with the notification. This structure should be the one configured in Player Notification Data Management.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Send Notification Request Event Name</span> (String) - Name of the notification request event.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Player Notification Configuration ID</span> (Configuration ID) - Configuration ID of the player notification, as defined in Player Notification Data Management. e.g. <code>1073741825</code>
+    </li>
+</ul>
+
+<h2>Usage</h2>
+<p>
+    Version 7.3 introduced the ability to asynchronously send data to other players.
+    Data can be sent from one player to another,
+    even though the receiver is not currently online.
+</p>
+<p>
+    This node lets you send an asynchronous player notification.
+    The receiver's player credential is needed,
+    which is a secret value associated with the player's account
+    that can be obtained from <a href="?node=get_target_player_credential" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Target Player Credential</a>.
+</p>
+<p>
+    This node may fail to send the notification for various reasons.
+    The result of the send attempt can be queried from <a href="?node=notification_send_result" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> Notification Send Result</a>,
+    mounted on the same entity.
+</p>
+<p>
+    Sent notifications can be read with <a href="?node=request_player_notifications" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Request Player Notifications</a>.
+</p>
+
+<h2>Example</h2>
+<p>
+    In this example, we send a notification to a player's friend
+    (credential stored in a custom variable of the player)
+    from the player that selected the tab.
+    The data in the notification are
+    the difficulty of the level <code>"easy"</code> and the score <code>1230</code>.
+</p>
+<p>
+    When the notifications are sent, we check that it is the correct request
+    (checking the request event name) and check that the request was successful.
+    If all checks are good, we print <code>"Notification sent!"</code>
+</p>
+<p>
+    <img src="/mw_doc/image/request_send_player_notification_example.webp" alt="request send player notification example" class="expandable_img" loading="lazy"/>
+    Also see the example in <a href="?node=request_player_notifications" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Request Player Notifications</a>
+    to learn how these notifications can be read.
+</p>
+
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Player Credential</span> is not given or is an invalid credential,
+        this node is no-op.
+        In particular, <a href="?node=request_player_notifications" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Request Player Notifications</a> does not trigger.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Sender Player Entity</span> is not a player entity,
+        this node raises "Entity does not exist" error.
+        <a href="?node=request_player_notifications" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Request Player Notifications</a> does not trigger.
+    </li>
+    <li>
+        The sender and receiver of the notification can be the same player.
+    </li>
+    <li>
+        The sender and receiver can both have asynchronous interaction features disabled.
+        The notification will be sent successfully, but the receiver will not receive it.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Notification Content</span> is not the structure
+        configured for <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Player Notification Configuration ID</span>,
+        the stage fails verification, and the stage cannot run.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Player Notification Configuration ID</span> can be selected
+        by clicking on the magnifier icon on the right.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Player Notification Configuration ID</span> is
+        not a configuration ID for a player notification,
+        this node is no-op.
+        In particular, <a href="?node=request_player_notifications" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Request Player Notifications</a> does not trigger.
+    </li>
+    <li>
+        There is a rate limit of roughly 10 notifications per 10 seconds.
+        <a href="?node=notification_send_result" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> Notification Send Result</a> will return <code>Too many requests</code>
+        and fail to send the notification if the limit is hit.
+        More testing is needed to precisely determine the rate throttling behavior.
+    </li>
+</ul>
+
+<h2>Performance</h2>
+<p>
+    This node took ~9 units to run on average when the node successfully sends a notification.
+    This node took ~5 units to run on average when the node fails to send a notification.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
+
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=notification_send_result" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> Notification Send Result</a>
+    </li>
+    <li>
+        <a href="?node=request_player_notifications" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Request Player Notifications</a>
+    </li>
+    <li>
+        <a href="?node=get_target_player_credential" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Target Player Credential</a>
+    </li>
+</ul>
+
+<h2>Credits</h2>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/R/request_send_player_notification.md">See Edit History</a></p>
+    <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

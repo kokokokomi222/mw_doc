@@ -1,42 +1,238 @@
 <h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Add Unit Status</h1>
 <p>
-     Add a specified Stack Count of Unit Status to the Target Entity
+    Adds a unit status.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Applier Entity</span> (Entity) - Determines the Applier Entity for this action. Defaults to the Entity associated with this Node Graph
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Applier Entity</span> (Entity) - Entity that is applying the unit status.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Application Target Entity</span> (Entity) - The Entity that actually receives this Unit Status
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Application Target Entity</span> (Entity) - Entity that is getting the unit status.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Unit Status Config ID</span> (Config ID) - Identifier for this Unit Status
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Unit Status Config ID</span> (Config ID) - Configuration ID of the unit status. e.g. <code>1077936129</code>
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Applied Stacks</span> (Integer) - The Stack Count for this Unit Status
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Applied Stacks</span> (Integer) - Number of unit status stack to apply.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Unit Status Parameter Dictionary</span> (Dictionary) - You can carry a set of parameters to override the configuration values in the unit's state.
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Unit Status Parameter Dictionary</span> (Dictionary) - Dictionary of dynamic parameters. Key is string as configured for dynamic effects. Value is floating point numbers to set for the dynamic effect. See the second example for detail.
     </li>
 </ul>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Application Result</span> (Enumeration) - Failed, other exceptionsFailed: Yielded to another status. A yielding relationship exists between the Target's current Unit Status and the one being appliedFailed: Maximum coexistence limit reached. The specified Unit Status on the Target Entity has reached its Coexistence LimitFailed: Unable to add additional stack. Stack addition failedSuccess: New status applied. Successfully applied new Unit StatusSuccess: Slot stacking. Target already has this Unit Status, stacking applied
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Application Result</span> (Enumeration) - One of <code>Success: New status applied</code>, <code>Success: Slot stacking</code>, <code>Failed: Unable to add additional stack</code>, <code>Failed: Maximum coexistence limit reached</code>, <code>Failed: Operation paused for another process</code>, <code>Failed: Unexpected error</code>. See notes for detail.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Slot ID</span> (Integer) - If application succeeds, returns the Unit Status Slot ID containing the instance
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Slot ID</span> (Integer) - Slot ID of the applied unit status, when the unit status was successfully added. <code>0</code> otherwise. e.g. <code>1</code>
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Unit status is a set of effects that can be applied to entity.
+    Unit status effects can adjust various combat related values for the entity,
+    and they can do various other functions like
+</p>
+<ul>
+    <li>
+        Making entity invisible
+    </li>
+    <li>
+        Repeating skill on timer
+    </li>
+    <li>
+        Making complex creations levitate
+    </li>
+    <li>
+        Disabling character movement
+    </li>
+    <li>
+        Locking HP
+    </li>
+    <li>
+        Putting characters and creations in struggle state
+    </li>
+    <li>
+        Adjusting jump ability
+    </li>
+    <li>
+        Giving a shield
+    </li>
+    <li>
+        Showing outline effect
+    </li>
+</ul>
+<p>
+    and many more.
+</p>
+<p>
+    Use this node to add a unit status to an entity.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this first example, we have a unit status configured
+    to add 10% ATK and 10% HP for each stack.
+    This unit status can have at most 10 stacks.
+    <img src="/mw_doc/image/add_unit_status_example_config.webp" alt="add unit status example config" class="expandable_img" loading="lazy"/>
+    When the tab is selected on the entity mounting this node graph,
+    the character selecting the tab add 5 stacks of the unit status to the entity.
+    <img src="/mw_doc/image/add_unit_status_example.webp" alt="add unit status example" class="expandable_img" loading="lazy"/>
+</p>
+<p>
+    <hr>
+</p>
+<p>
+    In this second example, we have a unit status configured
+    to add dynamic amount of ATK and HP.
+    This unit status can have at most 1 stack.
+    <img src="/mw_doc/image/add_unit_status_example2_config.webp" alt="add unit status example2 config" class="expandable_img" loading="lazy"/>
+    When the tab is selected on the entity mounting this node graph,
+    the character selecting the tab add the unit status to the entity
+    so that it gains 33% ATK and 25% HP.
+    <img src="/mw_doc/image/add_unit_status_example2.webp" alt="add unit status example2" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        Despite that the official documentation saying that
+        the applier entity defaults to the self entity of this node graph
+        if <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Applier Entity</span> is the default entity <code>0</code>,
+        it appears to set the applier entity to the default entity <code>0</code> instead.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Applier Entity</span> can be any entity.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Application Target Entity</span> does not exist,
+        this node raises "Entity does not exist" error,
+        and returns <code>Empty enumeration</code> and <code>0</code>.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Application Target Entity</span> is a stage or player entity,
+        this node raises "Entity component does not exist" error,
+        and returns <code>Empty enumeration</code> and <code>0</code>.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Unit Status Config ID</span> is not a configuration ID of a unit status,
+        this node is no-op.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Unit Status Config ID</span> has an effect
+        that cannot be applied to the entity type of <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Application Target Entity</span>,
+        this node is no-op.
+        In particular, other effects that could be applied to this entity do not apply.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Applied Stacks</span> is not positive,
+        this node raises "Unit status stack count is 0" error,
+        and returns <code>Empty enumeration</code> and <code>0</code>.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Applied Stacks</span> exceeds the unit status stack limit,
+        the maximum number of stack as configured is applied.
+    </li>
+    <li>
+        If there is a dynamic unit status effect 
+        and the override tag is missing from <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Unit Status Parameter Dictionary</span>,
+        the value configured in the unit status effect applies.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Unit Status Parameter Dictionary</span> can be used to dynamically apply shield.
+        The keys (named "Override Tags") can be configured from Shield Management.
+    </li>
+    <li>
+        The value specified in <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Unit Status Parameter Dictionary</span> is applied
+        to the entire unit status slot, not just to a particular stack.
+        In the below example, if the effect can have two stacks,
+        the applied dynamic effect value is <code>0.7*2 = 1.4</code>, not <code>0.3+0.7 = 1.0</code>.
+        <img src="/mw_doc/image/add_unit_status_parameter_clarification.webp" alt="add unit status parameter clarification" class="expandable_img" loading="lazy"/>
+        However, the parameter values are not shared between different slots.
+        In the next example, we do have that
+        the applied dynamic effecet value is <code>0.3+0.7 = 1.0</code>, not <code>0.7*2 = 1.4</code>,
+        assuming "Different Applier Sources Can Stack" configuration is disabled.
+        <img src="/mw_doc/image/add_unit_status_parameter_clarification2.webp" alt="add unit status parameter clarification2" class="expandable_img" loading="lazy"/>
+    </li>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Application Result</span> outputs as described below:
+        <table><tbody>
+        <tr>
+          <th>Application Result</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td>Success: New status applied</td>
+          <td>This result occurs when a new slot is created for an applier.</td>
+        </tr>
+        <tr>
+          <td>Success: Slot stacking</td>
+          <td>
+          This result occurs when a slot already exists for the applier.
+          If "Different Applier Sources Can Stack" configuration is enabled for the unit status,
+          different appliers will share one slot and also yield this result.
+          </td>
+        </tr>
+        <tr>
+          <td>Failed: Unable to add additional stack</td>
+          <td>
+          This result occrus when a slot reaches the "Maximum Stack Layers".
+          "Overlapping Data Update" configuration must be disabled for this result.
+          </td>
+        </tr>
+        <tr>
+          <td>Failed: Maximum coexistence limit reached</td>
+          <td>
+          This result occrus when the number of slot reaches "Coexistence Limit".
+          "Different Applier Sources Can Stack" configuration must be disabled for this result.
+          </td>
+        </tr>
+        <tr>
+          <td>Failed: Operation paused for another process</td>
+          <td>
+          This result occurs when the target entity has
+          a unit status that is in the yield status list.
+          </td>
+        </tr>
+        <tr>
+          <td>Failed: Unexpected error</td>
+          <td>This output could not be produced in testing.</td>
+        </tr>
+        </tbody></table>
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~30 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=remove_unit_status" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Remove Unit Status</a>
+    </li>
+    <li>
+        <a href="?node=when_unit_status_changes" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Unit Status Changes</a>
+    </li>
+    <li>
+        <a href="?node=query_if_entity_has_unit_status" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Query If Entity Has Unit Status</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/A/add_unit_status.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

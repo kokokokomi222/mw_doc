@@ -133,6 +133,12 @@
             "stub": false
         },
         {
+            "slug": "edit_object_model_parameters",
+            "name": "Edit Object Model Parameters",
+            "type": "execution",
+            "stub": false
+        },
+        {
             "slug": "settle_stage",
             "name": "Settle Stage",
             "type": "execution",
@@ -202,7 +208,7 @@
             "slug": "set_environment_configuration",
             "name": "Set Environment Configuration",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "allow_forbid_player_to_revive",
@@ -233,6 +239,18 @@
             "name": "Revive the active character",
             "type": "execution",
             "stub": true
+        },
+        {
+            "slug": "request_player_credentials_for_friends_with_save_data",
+            "name": "Request Player Credentials for Friends With Save Data",
+            "type": "execution",
+            "stub": false
+        },
+        {
+            "slug": "request_player_nickname",
+            "name": "Request Player Nickname",
+            "type": "execution",
+            "stub": false
         },
         {
             "slug": "activate_disable_extra_collision",
@@ -484,13 +502,13 @@
             "slug": "add_unit_status",
             "name": "Add Unit Status",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "remove_unit_status",
             "name": "Remove Unit Status",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "activate_disable_tab",
@@ -688,25 +706,25 @@
             "slug": "taunt_target",
             "name": "Taunt Target",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "remove_target_entity_from_aggro_list",
             "name": "Remove Target Entity From Aggro List",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "clear_specified_targets_aggro_list",
             "name": "Clear Specified Target's Aggro List",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "set_the_aggro_value_of_specified_entity",
             "name": "Set the Aggro Value of Specified Entity",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "send_signal",
@@ -718,7 +736,7 @@
             "slug": "set_entity_active_nameplate",
             "name": "Set Entity Active Nameplate",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "switch_active_text_bubble",
@@ -778,7 +796,7 @@
             "slug": "toggle_entity_light_source",
             "name": "Toggle Entity Light Source",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "sort_dictionary_by_key",
@@ -1006,7 +1024,7 @@
             "slug": "switch_creation_patrol_template",
             "name": "Switch Creation Patrol Template",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "set_player_leaderboard_score_as_a_float",
@@ -1126,7 +1144,7 @@
             "slug": "set_the_preset_status_value_of_the_complex_creation",
             "name": "Set the Preset Status Value of the Complex Creation",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "show_floating_interaction_page",
@@ -1185,6 +1203,36 @@
         {
             "slug": "set_creation_disruptor_device",
             "name": "Set Creation Disruptor Device",
+            "type": "execution",
+            "stub": false
+        },
+        {
+            "slug": "request_player_notifications",
+            "name": "Request Player Notifications",
+            "type": "execution",
+            "stub": false
+        },
+        {
+            "slug": "request_send_player_notification",
+            "name": "Request Send Player Notification",
+            "type": "execution",
+            "stub": false
+        },
+        {
+            "slug": "request_random_mirrored_save",
+            "name": "Request Random Mirrored Save",
+            "type": "execution",
+            "stub": false
+        },
+        {
+            "slug": "request_random_mirrored_save_in_corresponding_primary_key_range",
+            "name": "Request Random Mirrored Save in Corresponding Primary Key Range",
+            "type": "execution",
+            "stub": false
+        },
+        {
+            "slug": "request_specified_player_mirrored_save",
+            "name": "Request Specified Player Mirrored Save",
             "type": "execution",
             "stub": false
         },
@@ -1279,6 +1327,18 @@
             "stub": true
         },
         {
+            "slug": "when_player_credentials_for_friends_with_save_data_are_retrieved",
+            "name": "When Player Credentials for Friends With Save Data Are Retrieved",
+            "type": "event",
+            "stub": false
+        },
+        {
+            "slug": "when_player_nickname_is_retrieved",
+            "name": "When Player Nickname is Retrieved",
+            "type": "event",
+            "stub": false
+        },
+        {
             "slug": "when_entering_collision_trigger",
             "name": "When Entering Collision Trigger",
             "type": "event",
@@ -1360,13 +1420,13 @@
             "slug": "when_unit_status_changes",
             "name": "When Unit Status Changes",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_unit_status_ends",
             "name": "When Unit Status Ends",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_elemental_reaction_event_occurs",
@@ -1378,7 +1438,7 @@
             "slug": "when_shield_is_attacked",
             "name": "When Shield Is Attacked",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_tab_is_selected",
@@ -1390,13 +1450,13 @@
             "slug": "when_creation_enters_combat",
             "name": "When Creation Enters Combat",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_creation_leaves_combat",
             "name": "When Creation Leaves Combat",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_player_class_level_changes",
@@ -1426,19 +1486,19 @@
             "slug": "when_aggro_target_changes",
             "name": "When Aggro Target Changes",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_self_enters_combat",
             "name": "When Self Enters Combat",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_self_leaves_combat",
             "name": "When Self Leaves Combat",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "monitor_signal",
@@ -1546,13 +1606,13 @@
             "slug": "when_creation_reaches_patrol_waypoint",
             "name": "When Creation Reaches Patrol Waypoint",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_complex_creation_preset_status_changes",
             "name": "When Complex Creation Preset Status Changes",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_floating_interaction_page_is_triggered",
@@ -1575,6 +1635,24 @@
         {
             "slug": "when_player_leaves_control_motion_device",
             "name": "When Player Leaves Control Motion Device",
+            "type": "event",
+            "stub": false
+        },
+        {
+            "slug": "notification_send_result",
+            "name": "Notification Send Result",
+            "type": "event",
+            "stub": false
+        },
+        {
+            "slug": "when_player_notification_is_retrieved",
+            "name": "When Player Notification is Retrieved",
+            "type": "event",
+            "stub": false
+        },
+        {
+            "slug": "when_mirrored_save_is_retrieved",
+            "name": "When Mirrored Save is Retrieved",
             "type": "event",
             "stub": false
         },
@@ -1816,7 +1894,7 @@
             "slug": "get_list_of_entities_owned_by_the_entity",
             "name": "Get List of Entities Owned by the Entity",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_entity_elemental_attribute",
@@ -1834,7 +1912,7 @@
             "slug": "get_owner_entity",
             "name": "Get Owner Entity",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_entity_list_by_specified_range",
@@ -1870,13 +1948,13 @@
             "slug": "query_guid_by_entity",
             "name": "Query GUID by Entity",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "query_entity_by_guid",
             "name": "Query Entity by GUID",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "check_entitys_elemental_effect_status",
@@ -1887,6 +1965,12 @@
         {
             "slug": "get_model_color_and_material",
             "name": "Get Model Color & Material",
+            "type": "query",
+            "stub": false
+        },
+        {
+            "slug": "retrieve_object_model_parameters",
+            "name": "Retrieve Object Model Parameters",
             "type": "query",
             "stub": false
         },
@@ -1954,7 +2038,7 @@
             "slug": "get_player_nickname",
             "name": "Get Player Nickname",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_player_remaining_revives",
@@ -1987,6 +2071,12 @@
             "stub": true
         },
         {
+            "slug": "get_target_player_credential",
+            "name": "Get Target Player Credential",
+            "type": "query",
+            "stub": false
+        },
+        {
             "slug": "get_follow_motion_device_target",
             "name": "Get Follow Motion Device Target",
             "type": "query",
@@ -2008,19 +2098,19 @@
             "slug": "get_creations_current_target",
             "name": "Get Creation's Current Target",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_aggro_list_of_creation_in_default_mode",
             "name": "Get Aggro List of Creation in Default Mode",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_creation_attribute",
             "name": "Get Creation Attribute",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "query_player_class_level",
@@ -2042,27 +2132,27 @@
         },
         {
             "slug": "list_of_slot_ids_querying_unit_status",
-            "name": "List of Slot IDs Querying Unit Status",
+            "name": "Query Unit Status Slot ID List",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "query_if_entity_has_unit_status",
             "name": "Query If Entity Has Unit Status",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "query_unit_status_stacks_by_slot_id",
             "name": "Query Unit Status Stacks by Slot ID",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "query_unit_status_applier_by_slot_id",
             "name": "Query Unit Status Applier by Slot ID",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_entity_list_by_unit_tag",
@@ -2080,61 +2170,61 @@
             "slug": "query_global_aggro_transfer_multiplier",
             "name": "Query Global Aggro Transfer Multiplier",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "query_the_aggro_multiplier_of_the_specified_entity",
             "name": "Query the Aggro Multiplier of the Specified Entity",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "query_the_aggro_value_of_the_specified_entity",
             "name": "Query the Aggro Value of the Specified Entity",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "query_if_specified_entity_is_in_combat",
             "name": "Query if Specified Entity Is in Combat",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_list_of_owners_who_have_the_target_in_their_aggro_list",
             "name": "Get List of Owners Who Have the Target in Their Aggro List",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_list_of_owners_that_have_the_target_as_their_aggro_target",
             "name": "Get List of Owners That Have the Target As Their Aggro Target",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_the_aggro_list_of_the_specified_entity",
             "name": "Get the Aggro List of the Specified Entity",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_the_aggro_target_of_the_specified_entity",
             "name": "Get the Aggro Target of the Specified Entity",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_the_number_of_waypoints_in_the_global_path",
             "name": "Get the Number of Waypoints in the Global Path",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_specified_waypoint_info",
             "name": "Get Specified Waypoint Info",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_preset_point_list_by_unit_tag",
@@ -2368,7 +2458,7 @@
             "slug": "get_current_creations_patrol_template",
             "name": "Get Current Creation's Patrol Template",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "query_if_achievement_is_completed",
@@ -2422,7 +2512,7 @@
             "slug": "get_the_preset_status_value_of_the_complex_creation",
             "name": "Get the Preset Status Value of the Complex Creation",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "query_players_currently_activated_control_motion_device_list",
@@ -2445,6 +2535,12 @@
         {
             "slug": "check_whether_player_cursor_is_active",
             "name": "Check Whether Player Cursor Is Active",
+            "type": "query",
+            "stub": false
+        },
+        {
+            "slug": "check_player_wonderland_save_access_permissions",
+            "name": "Check Player Wonderland Save Access Permissions",
             "type": "query",
             "stub": false
         },
@@ -2506,19 +2602,19 @@
             "slug": "arccosine_function",
             "name": "Arccosine Function",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "arctangent_function",
             "name": "Arctangent Function",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "arcsine_function",
             "name": "Arcsine Function",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "range_limiting_operation",
@@ -2554,7 +2650,7 @@
             "slug": "radians_to_degrees",
             "name": "Radians to Degrees",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "addition",
@@ -2572,7 +2668,7 @@
             "slug": "degrees_to_radians",
             "name": "Degrees to Radians",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "take_larger_value",
@@ -2734,19 +2830,19 @@
             "slug": "cosine_function",
             "name": "Cosine Function",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "tangent_function",
             "name": "Tangent Function",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "sine_function",
             "name": "Sine Function",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "left_shift_operation",

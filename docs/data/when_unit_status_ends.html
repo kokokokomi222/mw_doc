@@ -1,47 +1,188 @@
 <h1 class="event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Event Node"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Unit Status Ends</h1>
 <p>
-     This event is triggered when a Unit Status is removed for any reason or when its Runtime Duration expires
+    Triggers when a slot of a unit status ends.
 </p>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Event Source Entity</span> (Entity) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Event Source Entity</span> (Entity) - Entity that had the ended unit status.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Event Source GUID</span> (GUID) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Event Source GUID</span> (GUID) - GUID of the above entity. <code>0</code> if dynamically created.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Unit Status Config ID</span> (Config ID) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Unit Status Config ID</span> (Config ID) - Configuration ID of the unit status. e.g. <code>1077936129</code>
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Applier Entity</span> (Entity) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Applier Entity</span> (Entity) - Entity that applied the status. <code>0</code> if not applicable.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Infinite Duration</span> (Boolean) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Infinite Duration</span> (Boolean) - <code>Yes</code> if the duration of the unit status is infinite.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Remaining Status Duration</span> (Floating Point Numbers) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Remaining Status Duration</span> (Floating Point Numbers) - Amount of time left on the unit status. Unit is seconds.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Remaining Status Stacks</span> (Integer) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Remaining Status Stacks</span> (Integer) - Number of stacks in effect after the status ended.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Remover Entity</span> (Entity) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Remover Entity</span> (Entity) - Entity that removed the status. <code>0</code> if not applicable.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Removal Reason</span> (Enumeration) - Status Replacement: The Unit Status was removed because it was replaced by another statusDuration Exceeded: The Unit Status exceeded its runtime durationDispelled: The Unit Status was removed directlyStatus Expired: The Unit Status became invalid due to other reasonsClass Changed: The Unit Status was removed due to a class change
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Removal Reason</span> (Enumeration) - One of <code>Replaced by other unit status</code>, <code>Duration Exceeded</code>, <code>Dispelled</code>, <code>Status Expired</code>, <code>Class Changed</code>, <code>Affix Expired</code>, or <code>Shield Depleted to Zero</code>. See notes section for more detail.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Slot ID</span> (Integer) - ID of the Unit Status slot that changed
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Slot ID</span> (Integer) - Slot ID of the unit status that ended.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Unit status is a set of effects that can be applied to entity.
+    Unit status effects can adjust various combat related values for the entity,
+    and they can do various other functions like
+</p>
+<ul>
+    <li>
+        Making entity invisible
+    </li>
+    <li>
+        Repeating skill on timer
+    </li>
+    <li>
+        Making complex creations levitate
+    </li>
+    <li>
+        Disabling character movement
+    </li>
+    <li>
+        Locking HP
+    </li>
+    <li>
+        Putting characters and creations in struggle state
+    </li>
+    <li>
+        Adjusting jump ability
+    </li>
+    <li>
+        Giving a shield
+    </li>
+    <li>
+        Showing outline effect
+    </li>
+</ul>
+<p>
+    and many more.
+</p>
+<p>
+    Use this node to listen to the event where unit status ends.
+</p>
+<p>
+    Note that this node must be mounted on a <span class="emphasis">status node graph</span>.
+    The node does not trigger on the entity node graph of the entity with the unit status.
+    <img src="/mw_doc/image/status_node_graph_config.webp" alt="status node graph config" class="expandable_img" loading="lazy"/>
+</p>
 
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        This node must be mounted on a status node graph, not an entity node graph.
+    </li>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Removal Reason</span> outputs as described below:
+        <table><tbody>
+        <tr>
+          <th>Removal Reason</th>
+          <th>Description</th>
+          <th>When Unit Status Changes triggers</th>
+        </tr>
+        <tr>
+          <td>Replaced by other unit status</td>
+          <td>    
+          Occurs when a unit status was ended
+          by adding another unit status
+          with the original unit status in the Replacement Status List.
+          </td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Duration Exceeded</td>
+          <td>
+          Occurs when a unit status ended
+          because its duration finished.
+          </td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td>Dispelled</td>
+          <td>
+          Occurs when a unit status was removed using <a href="?node=remove_unit_status" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Remove Unit Status</a>.
+          </td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Status Expired</td>
+          <td>
+          This output could not be produced in testing.
+          </td>
+          <td>Not known</td>
+        </tr>
+        <tr>
+          <td>Class Changed</td>
+          <td>
+          Occurs when a unit status configured for a player class
+          is removed because the player changed its class using <a href="?node=change_player_class" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Change Player Class</a>
+          </td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Affix Expired</td>
+          <td>
+          Occurs for a unit status for an affix of equipment.
+          When the equipment is removed, the unit status is also removed.
+          </td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Shield Depleted to Zero</td>
+          <td>
+          Occurs when a unit status has Shield effect
+          and the shield was damaged to 0.
+          </td>
+          <td>Yes</td>
+        </tr>
+        </tbody></table>
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~4 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=add_unit_status" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Add Unit Status</a>
+    </li>
+    <li>
+        <a href="?node=remove_unit_status" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Remove Unit Status</a>
+    </li>
+    <li>
+        <a href="?node=when_unit_status_changes" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Unit Status Changes</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/W/when_unit_status_ends.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

@@ -1,20 +1,91 @@
 <h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Clear Specified Target's Aggro List</h1>
 <p>
-     Available only in Custom Aggro Mode Clear the Aggro Owner's Aggro List. This may cause them to leave battle
+    <div class="beyond_mode_only"><img src="/mw_doc/beyond_mode.webp" alt="Beyond Mode"><p>This server node is only available in <span class="emphasis">Beyond Mode</span>.</p></div>
+</p>
+<p>
+    Clears aggro list.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Aggro Owner</span> (Entity) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Aggro Owner</span> (Entity) - Aggro owner entity to clear aggro list for.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    This node only works in custom aggro mode,
+    which can be configured from stage setting.
+    Custom aggro lets you control targeting behavior for creatures and objects.
+    In default aggro mode, none of the custom aggro nodes work.
+    <img src="/mw_doc/image/custom_aggro_config.webp" alt="custom aggro config" class="expandable_img" loading="lazy"/>
+    See <a class="outbound_link" href="https://act.hoyoverse.com/ys/ugc/tutorial/detail/mhw9ut96q96y">aggro configuration</a>
+    for more detail and vocabulary on custom aggro mode.
+</p>
+<p>
+    Use this node to clear an aggro list of an aggro owner entity.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, when the entity that mounts this node graph is attacked,
+    we check whether it has three or more entities in the entity's aggro list.
+    If it does, we clear the aggro list of that entity.
+    <img src="/mw_doc/image/clear_specified_targets_aggro_list_example.webp" alt="clear specified targets aggro list example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        If the stage is in default aggro mode,
+        this node raises "Entity component does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Aggro Owner</span> is not a character, creature, or object entity,
+        this node raises "Entity does not exist" error, which can be misleading.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Aggro Owner</span> is not an aggro owner
+        (such as object entity with aggro record disabled or character entity),
+        this node raises "Entity component does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Aggro Owner</span>'s aggro list was not empty,
+        this node causes <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Aggro Owner</span> to leave combat,
+        triggering <a href="?node=when_self_leaves_combat" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Self Leaves Combat</a>.
+        <a href="?node=when_aggro_target_changes" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Aggro Target Changes</a> may trigger multiple times after this node
+        (e.g. if entity A and B are in the aggro list and A was the aggro target,
+        aggro target may change from A to B, then B to none)
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~9 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=set_the_aggro_value_of_specified_entity" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set the Aggro Value of Specified Entity</a>
+    </li>
+    <li>
+        <a href="?node=remove_target_entity_from_aggro_list" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Remove Target Entity From Aggro List</a>
+    </li>
+    <li>
+        <a href="?node=get_the_aggro_list_of_the_specified_entity" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get the Aggro List of the Specified Entity</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/C/clear_specified_targets_aggro_list.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

@@ -1,0 +1,118 @@
+<h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Request Random Mirrored Save in Corresponding Primary Key Range</h1>
+<p>
+    <div class="early_info"><img src="/mw_doc/early_info.webp" alt="Early Info"><p>This documentation was published soon after the release of this node. Some of the information may be inaccurate. <a href="https://forms.gle/SEe61aTg6L3Am65B9">Let me know</a> if you find something wrong.</p></div>
+</p>
+<p>
+    Requests random mirrored saves, which have the primary key in a certain range.
+</p>
+
+<h2>Input Parameters</h2>
+<ul>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Min Primary Key</span> (Integer) - Minimum primary key of the mirrored saves to request. This minimum bound is inclusive.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Max Primary Key</span> (Integer) - Maximum primary key of the mirrored saves to request. This maximum bound is inclusive.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Obtained Amount</span> (Integer) - Number of mirrored saves to request.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Mirrored Save Request Event Name</span> (String) - Name of the request event. This is passed to the event, so that different requests can be distinguished.
+    </li>
+</ul>
+
+<h2>Usage</h2>
+<p>
+    Version 7.3 introduced mirrored saves,
+    which is a save file that can be asynchronously accessed by other players.
+</p>
+<p>
+    Mirrored saves have an integer primary key,
+    and this node can request random mirrored saves
+    such that the primary keys of the obtained saves are all within the requested range.
+    This could be used for asynchronous matchmaking,
+    where primary keys represent rating
+    and the range represent the acceptable range of rating for this player to get matched to.
+</p>
+<p>
+    The result of the request is available from <a href="?node=when_mirrored_save_is_retrieved" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Mirrored Save is Retrieved</a>,
+    which should be mounted to the same entity (???).
+</p>
+
+<h2>Example</h2>
+<p>
+    In this example, we request 3 mirrored saves
+    such that the primary keys of the saves are within 200 of the player's rating.
+    Use <a href="?node=when_mirrored_save_is_retrieved" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Mirrored Save is Retrieved</a> to retrieve the result of this request.
+    <img src="/mw_doc/image/request_random_mirrored_save_in_corresponding_primary_key_range_example.webp" alt="request random mirrored save in corresponding primary key range example" class="expandable_img" loading="lazy"/>
+</p>
+
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Min Primary Key</span> is greater than <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Max Primary Key</span>,
+        it triggers <a href="?node=when_mirrored_save_is_retrieved" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Mirrored Save is Retrieved</a> with <code>Request Failure</code>.
+    </li>
+    <li>
+        The range defined by <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Min Primary Key</span> and <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Max Primary Key</span>
+        is inclusive of the ends.
+        The retrieved mirrored save may have primary key
+        equal to <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Min Primary Key</span> or <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Max Primary Key</span>.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Obtained Amount</span> can be 0.
+        It will trigger <a href="?node=when_mirrored_save_is_retrieved" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Mirrored Save is Retrieved</a> with 0 mirror saves
+        if the request is successful.
+    </li>
+    <li>
+        There appears to be no upper bound for <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Obtained Amount</span>.
+        However, the number of retrieved mirror saves could not exceed 1000,
+        because of the size restriction on dictionary.
+        This requires more testing.
+    </li>
+    <li>
+        The number of retrieved mirrored saves can be less than <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Obtained Amount</span>.
+    </li>
+    <li>
+        It appears that you can obtain mirrored saves of players in the stage from this node,
+        but more testing is needed.
+    </li>
+    <li>
+        There is a rate limit of roughly 1 request per 5 seconds.
+        <a href="?node=when_mirrored_save_is_retrieved" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Mirrored Save is Retrieved</a> will return <code>Too many requests</code>
+        and fail to retrieve mirrored saves if the limit is hit.
+        This rate limit is shared with other mirrored save retrieval nodes.
+        More testing is needed to precisely determine the rate throttling behavior.
+    </li>
+</ul>
+
+<h2>Performance</h2>
+<p>
+    This node took ~20 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
+
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=request_random_mirrored_save" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Request Random Mirrored Save</a>
+    </li>
+    <li>
+        <a href="?node=request_specified_player_mirrored_save" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Request Specified Player Mirrored Save</a>
+    </li>
+    <li>
+        <a href="?node=when_mirrored_save_is_retrieved" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Mirrored Save is Retrieved</a>
+    </li>
+</ul>
+
+<h2>Credits</h2>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/R/request_random_mirrored_save_in_corresponding_primary_key_range.md">See Edit History</a></p>
+    <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

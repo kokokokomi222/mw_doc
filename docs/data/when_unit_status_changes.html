@@ -1,44 +1,152 @@
 <h1 class="event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Event Node"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Unit Status Changes</h1>
 <p>
-     This event is triggered when the Stack Count of a Unit Status changes This event is triggered when Unit Status effects are applied or removed
+    Triggers when a unit status changes.
 </p>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Event Source Entity</span> (Entity) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Event Source Entity</span> (Entity) - Entity that has the changed unit status.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Event Source GUID</span> (GUID) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Event Source GUID</span> (GUID) - GUID of the above entity. <code>0</code> if dynamically created.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Unit Status Config ID</span> (Config ID) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Unit Status Config ID</span> (Config ID) - Configuration ID of the unit status. e.g. <code>1077936129</code>
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Applier Entity</span> (Entity) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Applier Entity</span> (Entity) - Entity that applied the status.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Infinite Duration</span> (Boolean) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Infinite Duration</span> (Boolean) - <code>Yes</code> if the duration of the unit status is infinite.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Remaining Status Duration</span> (Floating Point Numbers) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Remaining Status Duration</span> (Floating Point Numbers) - Amount of time left on the unit status. Unit is seconds.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Remaining Status Stacks</span> (Integer) - Edited Stack Count
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Remaining Status Stacks</span> (Integer) - Number of stacks in effect after the status changed.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Original Status Stacks</span> (Integer) - Previous Stack Count
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Original Status Stacks</span> (Integer) - Number of stacks in effect before the status changed.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Slot ID</span> (Integer) - ID of the Unit Status slot that changed
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Slot ID</span> (Integer) - Slot ID of the unit status that changed.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Unit status is a set of effects that can be applied to entity.
+    Unit status effects can adjust various combat related values for the entity,
+    and they can do various other functions like
+</p>
+<ul>
+    <li>
+        Making entity invisible
+    </li>
+    <li>
+        Repeating skill on timer
+    </li>
+    <li>
+        Making complex creations levitate
+    </li>
+    <li>
+        Disabling character movement
+    </li>
+    <li>
+        Locking HP
+    </li>
+    <li>
+        Putting characters and creations in struggle state
+    </li>
+    <li>
+        Adjusting jump ability
+    </li>
+    <li>
+        Giving a shield
+    </li>
+    <li>
+        Showing outline effect
+    </li>
+</ul>
+<p>
+    and many more.
+</p>
+<p>
+    Use this node to listen to the event where unit status changes.
+    This can occur from stacks layers that got added, stacked, or ended.
+</p>
+<p>
+    Note that this node must be mounted on a <span class="emphasis">status node graph</span>.
+    The node does not trigger on the entity node graph of the entity with the unit status.
+    <img src="/mw_doc/image/status_node_graph_config.webp" alt="status node graph config" class="expandable_img" loading="lazy"/>
+</p>
 
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        This node must be mounted on a status node graph, not an entity node graph.
+    </li>
+    <li>
+        This node triggers when an entity is created
+        with a unit status configured in its unit status component.
+    </li>
+    <li>
+        This node does not trigger if a unit status is removed by
+        getting replaced by another unit status.
+    </li>
+    <li>
+        If <a href="?node=remove_unit_status" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Remove Unit Status</a> successfully removes all slots,
+        only <a href="?node=when_unit_status_ends" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Unit Status Ends</a> is triggered with <code>Dispelled</code> as removal reason,
+        and this node is not triggered.
+    </li>
+    <li>
+        When a character entity gains a unit status due to changing to a player class
+        that has a unit status configured in its character component, this node triggers.
+        But when the equipment is removed,
+        only <a href="?node=when_unit_status_ends" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Unit Status Ends</a> is triggered with <code>Class Changed</code> as removal reason,
+        and this node is not triggered.
+    </li>
+    <li>
+        When an entity gains a unit status due to equipping and equipment with an affix
+        that has a unit status, this node triggers.
+        But when the equipment is removed,
+        only <a href="?node=when_unit_status_ends" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Unit Status Ends</a> is triggered with <code>Affix Expired</code> as removal reason,
+        and this node is not triggered.
+    </li>
+    <li>
+        This node triggers if an entity that has a unit status with Shield effect
+        got the shield damaged to 0.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~7 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=add_unit_status" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Add Unit Status</a>
+    </li>
+    <li>
+        <a href="?node=remove_unit_status" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Remove Unit Status</a>
+    </li>
+    <li>
+        <a href="?node=when_unit_status_ends" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Unit Status Ends</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/W/when_unit_status_changes.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

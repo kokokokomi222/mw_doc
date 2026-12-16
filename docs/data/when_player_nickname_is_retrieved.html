@@ -1,0 +1,85 @@
+<h1 class="event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Event Node"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Player Nickname is Retrieved</h1>
+<p>
+    <div class="early_info"><img src="/mw_doc/early_info.webp" alt="Early Info"><p>This documentation was published soon after the release of this node. Some of the information may be inaccurate. <a href="https://forms.gle/SEe61aTg6L3Am65B9">Let me know</a> if you find something wrong.</p></div>
+</p>
+<p>
+    Triggers after nickname request, returning players' nicknames if the request is successful.
+</p>
+
+<h2>Output Values</h2>
+<ul>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Nickname Request Event Name</span> (String) - Name of the request event.
+    </li>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Request Result</span> (Enumeration) - One of <code>Too many requests</code>, <code>Nickname request timed out</code>, <code>Success</code>, and <code>Request Failure</code>.
+    </li>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Player Nickname Dictionary</span> (Dictionary) - Keys are player credentials, values are nicknames as strings.
+    </li>
+</ul>
+
+<h2>Usage</h2>
+<p>
+    Version 7.3 introduced mirrored saves
+    and the ability to asynchronously send data to other players.
+    Use this node to get player nicknames associated with a mirrored save or a notification.
+</p>
+
+<h2>Example</h2>
+<p>
+    In this example, when a player selects the tab,
+    we want to print nicknames of friends of the player
+    that played this stage and left a mirrored save.
+</p>
+<p>
+    When the tab is selected, we first request
+    credentials of friends of the player with a mirrored save.
+</p>
+<p>
+    When the credentials are retrieved,
+    we check that it is the correct request
+    (checking the request event name) and check that the request was successful.
+    If all checks are good, we request the nicknames of the credentials we obtained.
+</p>
+<p>
+    When the nicknames are retrieved,
+    we check that it is the correct request
+    (checking the request event name) and check that the request was successful.
+    If all checks are good, we iterate over the returned dictionary values and print them.
+    <img src="/mw_doc/image/request_player_credentials_for_friends_with_save_data_example.webp" alt="request player credentials for friends with save data example" class="expandable_img" loading="lazy"/>
+    TODO: I could not fully test this node graph at the time of writing.
+</p>
+
+<h2>Notes</h2>
+<ul>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Player Credential Request Result</span> returns <code>Too many requests</code>
+        when roughly more than 1 request is made per 5 second.
+        More testing is needed to precisely determine the rate throttling behavior.
+    </li>
+</ul>
+
+<h2>Performance</h2>
+<p>
+    This node took ~18 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
+
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=get_target_player_credential" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Target Player Credential</a>
+    </li>
+</ul>
+
+<h2>Credits</h2>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/W/when_player_nickname_is_retrieved.md">See Edit History</a></p>
+    <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

@@ -1,0 +1,133 @@
+<h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Edit Object Model Parameters</h1>
+<p>
+    <div class="early_info"><img src="/mw_doc/early_info.webp" alt="Early Info"><p>This documentation was published soon after the release of this node. Some of the information may be inaccurate. <a href="https://forms.gle/SEe61aTg6L3Am65B9">Let me know</a> if you find something wrong.</p></div>
+</p>
+<p>
+    Modifies custom material properties.
+</p>
+
+<h2>Input Parameters</h2>
+<ul>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> (Entity) - Entity to modify the custom material properties for.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Enable Custom Model Parameters?</span> (Boolean) - <code>Yes</code> to enable custom model properties for the entity.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Parameter Application Type</span> (Enumeration) - One of <code>Override</code> or <code>Additive</code>.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Metallic (%)</span> (Floating Point Numbers) - How metallic the custom material is. <code>0.0</code> for not metallic, and <code>100.0</code> for fully metallic.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Smoothness (%)</span> (Floating Point Numbers) - How smooth the metallic material is. <code>0.0</code> for roughest material, and <code>100.0</code> for smoothest material.
+    </li>
+</ul>
+
+<h2>Usage</h2>
+<p>
+    Version 7.3 introduced custom material properties,
+    which can set how metallic and smooth the material is.
+    <img src="/mw_doc/image/custom_material_parameter_config.webp" alt="custom material parameter config" class="expandable_img" loading="lazy"/>
+    See notes below for details on how this affects the visible appearance.
+</p>
+<p>
+    Use this node to set the properties for the custom material of an entity.
+</p>
+
+<h2>Example</h2>
+<p>
+    In this example, we have a skill
+    that signals the server node graph with the character location.
+    We iterate over all object entity on the field
+    that is within 10 meters of the character location,
+    and set its custom material properties to be 70% metallic and 70% smoothness.
+    We also set their model color to <code>16111481 = 0xF5D779</code>.
+    <img src="/mw_doc/image/edit_object_model_parameters_example.webp" alt="edit object model parameters example" class="expandable_img" loading="lazy"/>
+    The result is that all nearby objects turn into gold when the skill is used.
+    <img src="/mw_doc/image/edit_object_model_parameters_example_result.webp" alt="edit object model parameters example result" class="expandable_img" loading="lazy"/>
+</p>
+
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> is not an object entity,
+        this node raises "Entity does not exist" error, which can be misleading.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Target Entity</span> is an object entity
+        but does not have custom model properties available;
+        such as Normal Cube (model ID 20001875), Block Figure (model ID 20005071),
+        Adult Male (model ID 10010030), or Empty Model;
+        this node is no-op.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Enable Custom Model Parameters?</span> is set to <code>No</code>,
+        this node does not write the custom material properties.
+        i.e. <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Enable Custom Model Parameters?</span>, <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Metallic (%)</span>,
+        and <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Smoothness (%)</span> values are just discarded and
+        the previous values of the custom material properties are maintained.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Enable Custom Model Parameters?</span> is set to <code>No</code>,
+        none of the custom material properties are applicable for the rendering.
+        It will render normally without taking custom model properties into account.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Metallic (%)</span> is less than <code>0</code> or greater than <code>100</code>,
+        this node is no-op.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Smoothness (%)</span> is less than <code>0</code> or greater than <code>100</code>,
+        this node is no-op.
+    </li>
+    <li>
+        The precise behavior of <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Parameter Application Type</span>
+        could not be determined from testing.
+        When it is set to <code>Override</code>, it behaves as expected.
+        However, when <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Parameter Application Type</span> is <code>Additive</code>,
+        the visual difference was too subtle to notice in testing.
+        We recommend using <code>Override</code> in most cases.
+    </li>
+    <li>
+        In typical game graphics,
+        specular is the direct reflection from a light source by a material to the viewer
+        (so direction of light, surface normal, and camera matter),
+        but diffuse is reflection from a light source by a material at scattering angles
+        (so only direction of light and surface normal matter).
+        More metallic a material is, it shows more specular than diffuse.
+        Reflected color also gets tinted by the base color for metals.
+        Smoothness determines how sharp the specular reflection is.<br>
+        Below is an example where metallic was changed from 0% to 50% to 100%.
+        <img src="/mw_doc/image/metallic_material.webp" alt="metallic material" class="expandable_img" loading="lazy"/>
+        Below is an example where smoothness was changed from 0% to 50% to 90%.
+        (specular can be difficult to see when the smoothness is too high,
+        because it requires precise camera angle)
+        <img src="/mw_doc/image/smoothness_material.webp" alt="smoothness material" class="expandable_img" loading="lazy"/>
+    </li>
+</ul>
+
+<h2>Performance</h2>
+<p>
+    This node took ~5 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
+
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=retrieve_object_model_parameters" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Retrieve Object Model Parameters</a>
+    </li>
+</ul>
+
+<h2>Credits</h2>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/E/edit_object_model_parameters.md">See Edit History</a></p>
+    <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

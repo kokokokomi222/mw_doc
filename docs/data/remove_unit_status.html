@@ -1,29 +1,156 @@
 <h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Remove Unit Status</h1>
 <p>
-     Remove a specified Unit Status from the Target Entity. Either all stacks or a single stack can be removed
+    Removes a unit status.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Remove Target Entity</span> (Entity) - The Entity from which the Unit Status will be removed
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Remove Target Entity</span> (Entity) - Entity that gets the unit status removed.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Unit Status Config ID</span> (Config ID) - Identifier for this Unit Status
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Unit Status Config ID</span> (Config ID) - Configuration ID of the unit status to remove. e.g. <code>1077936129</code>
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Removal Method</span> (Enumeration) - All Coexisting Statuses with the Same Name: Removes all statuses applied with this Config ID that share the same nameStatus With Fastest Stack Loss: Removes one stack from the status that loses stacks the fastest
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Removal Method</span> (Enumeration) - <code>All Coexisting Statuses with the Same Name</code> to remove all slots. <code>Status With Fastest Stack Loss</code> to remove one slot with the shortest duration left.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Remover Entity</span> (Entity) - Determines the Remover Entity for this action. Defaults to the Entity associated with this Node Graph
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Remover Entity</span> (Entity) - Entity that is removing the unit status. This is reported back to <a href="?node=when_unit_status_ends" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Unit Status Ends</a>
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Unit status is a set of effects that can be applied to entity.
+    Unit status effects can adjust various combat related values for the entity,
+    and they can do various other functions like
+</p>
+<ul>
+    <li>
+        Making entity invisible
+    </li>
+    <li>
+        Repeating skill on timer
+    </li>
+    <li>
+        Making complex creations levitate
+    </li>
+    <li>
+        Disabling character movement
+    </li>
+    <li>
+        Locking HP
+    </li>
+    <li>
+        Putting characters and creations in struggle state
+    </li>
+    <li>
+        Adjusting jump ability
+    </li>
+    <li>
+        Giving a shield
+    </li>
+    <li>
+        Showing outline effect
+    </li>
+</ul>
+<p>
+    and many more.
+</p>
+<p>
+    Use this node to remove a unit status from an entity.
+    This node can either remove all slots,
+    or just one slot with the shortest duration.
+    It appears that it is not possible to remove a specific slot.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, when the tab is selected on the entity mounting this node graph,
+    the character selecting the tab removes a unit status from the entity.
+</p>
+<p>
+    If "Different Applier Sources Can Stack" was enabled,
+    there would be only one slot from one applier.
+    Thus, all stacks of this unit status would be removed as a result.
+</p>
+<p>
+    If "Different Applier Sources Can Stack" was disabled,
+    there may be multiple slots from different appliers.
+    So only one slot of this unit status would be removed.
+    <img src="/mw_doc/image/remove_unit_status_example.webp" alt="remove unit status example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Remove Target Entity</span> does not exist,
+        this node raises "Entity does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Remove Target Entity</span> is a stage or player entity,
+        this node raises "Entity component does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Unit Status Config ID</span> is not a configuration ID of a unit status,
+        this node is no-op.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Unit Status Config ID</span> is not a configuration ID of a unit status,
+        this node is no-op.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Removal Method</span> is <code>All Coexisting Statuses with the Same Name</code>,
+        all slots associated with different applier are all removed.
+        As a result, <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Remove Target Entity</span> will not have any unit status
+        with <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Unit Status Config ID</span> as configuration left.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Removal Method</span> is <code>Status With Fastest Stack Loss</code>,
+        only one slot for one applier is removed.
+        For this input to meaningfully work differently from <code>All Coexisting Statuses with the Same Name</code>,
+        "Different Applier Sources Can Stack" configuration should be disabled for the unit status,
+        so each applier can maintain its own slot.
+    </li>
+    <li>
+        Despite that the official documentation saying that
+        the remove entity defaults to the self entity of this node graph,
+        if <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Remover Entity</span> is the default entity <code>0</code>,
+        it appears to set the remover entity to the default entity <code>0</code> instead.
+    </li>
+    <li>
+        If this node successfully removes all slots,
+        only <a href="?node=when_unit_status_ends" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Unit Status Ends</a> is triggered with <code>Dispelled</code> as removal reason,
+        not <a href="?node=when_unit_status_changes" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Unit Status Changes</a>.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~40 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=add_unit_status" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Add Unit Status</a>
+    </li>
+    <li>
+        <a href="?node=when_unit_status_changes" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Unit Status Changes</a>
+    </li>
+    <li>
+        <a href="?node=query_if_entity_has_unit_status" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Query If Entity Has Unit Status</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2026-12-15 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/R/remove_unit_status.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>
