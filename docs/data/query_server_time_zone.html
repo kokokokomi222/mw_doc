@@ -13,7 +13,7 @@
 <h2>Usage</h2>
 <p>
     This node can be used to determine what timezone the server is in.
-    On 2026-02-02, the value was:
+    The output values are the following:
 </p>
 <ul>
     <li>
@@ -30,9 +30,8 @@
     </li>
 </ul>
 <p>
-    But we do not yet know how this value handles daylight saving time.
-    We can guess that it will stay the same,
-    because America Genshin Impact server does not seem to observe daylight saving time.
+    This value does not change due to daylight saving time,
+    as Miliastra servers do not observe daylight saving time.
 </p>
 
 <h2>Example</h2>
@@ -52,8 +51,24 @@ Performance may differ from profiling in a test play when playing a published st
 First execution of a node within a node graph execution tends to take a bit longer.
 </span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=query_timestamp_utc0" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Query Timestamp (UTC+0)</a>
+    </li>
+    <li>
+        <a href="?node=calculate_day_of_the_week_from_timestamp" class="node operation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#operation_icon"/></svg> Calculate Day of the Week From Timestamp</a>
+    </li>
+    <li>
+        <a href="?node=calculate_formatted_time_from_timestamp" class="node operation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#operation_icon"/></svg> Calculate Formatted Time From Timestamp</a>
+    </li>
+    <li>
+        <a href="?node=calculate_timestamp_from_formatted_time" class="node operation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#operation_icon"/></svg> Calculate Timestamp From Formatted Time</a>
+    </li>
+</ul>
+
 <h2>Credits</h2>
     <p>Written by: kokokokomi222</p>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
     <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/Q/query_server_time_zone.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

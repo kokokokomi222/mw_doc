@@ -1,30 +1,91 @@
 <h1 class="operation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Operation Node"><use x="0" y="0" width="1" height="1" href="#operation_icon"/></svg> Direction Vector to Rotation</h1>
 <p>
-     Converts the Forward Vector and Upward Vector to Euler Angles
+    Gets rotation from a direction.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Forward Vector</span> (3D Vector) - Represents the desired Orientation of the Unit
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Forward Vector</span> (3D Vector) - Forward direction to rotate toward.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Upward Vector</span> (3D Vector) - Defines the Unit's Up direction (used to determine the rotation angle). Default is the positive Y-axis of the World Coordinate System
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Upward Vector</span> (3D Vector) - Upward direction that the rotation tries to get close to. Defaults to <code>(0.0, 1.0, 0.0)</code>.
     </li>
 </ul>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Rotate</span> (3D Vector) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Rotate</span> (3D Vector) - Rotation that have the given forward vector.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    This node returns a rotation given a direction to look at.
+    The returned rotation's forward vector will have
+    the same direction as <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Forward Vector</span> (up to scaling the vector).
+    Direction vector can determine the rotation's pitch and yaw, but not roll.
+    Thus, an extra parameter, <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Upward Vector</span>, is passed in to determine the roll.
+    A roll is chosen so that the upward vector of the rotation will be
+    as close to <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Upward Vector</span> as possible.
+    The default value of the <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Upward Vector</span>, <code>(0.0, 1.0, 0.0)</code>,
+    is suitable for most purposes.
+</p>
+<p>
+    This node is often used to get an entity to look toward a certain direction.
+    See example below.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, when tab is selected,
+    the entity will start turning toward the character that selected the tab for 2 seconds,
+    ending up facing the character when it stops.
+    Note that <a href="?node=activate_basic_motion_device" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Activate Basic Motion Device</a> was not needed to start moving.
+    <img src="/mw_doc/image/add_target_oriented_rotation_based_motion_device_example.webp" alt="add target oriented rotation based motion device example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Forward Vector</span> is the zero vector, <code>(0.0, 0.0, 0.0)</code>,
+        this node returns the zero vector.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Upward Vector</span> is the zero vector, <code>(0.0, 0.0, 0.0)</code>,
+        the behavior of this node was difficult to comprehend.
+        We recommend that <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Upward Vector</span> is not set to the zero vector.
+    </li>
+    <li>
+        This function is discontinuous
+        where <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Forward Vector</span> is parallel to <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Upward Vector</span>,
+        as the upward vector can no longer specify the roll preference in this case.
+        When <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Forward Vector</span> and <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Upward Vector</span> are both <code>(0.0, 1.0, 0.0)</code>,
+        this node returns <code>(270.0, 0.0, 0.0)</code>.    
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~2 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=3d_vector_rotation" class="node operation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#operation_icon"/></svg> 3D Vector Rotation</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/D/direction_vector_to_rotation.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

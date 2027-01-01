@@ -838,91 +838,91 @@
             "slug": "remove_item_from_inventory_shop_sales_list",
             "name": "Remove Item From Inventory Shop Sales List",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "remove_item_from_purchase_list",
             "name": "Remove Item From Purchase List",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
-            "slug": "remove_item_from_customshop_sales_list",
-            "name": "Remove Item From CustomShop Sales List",
+            "slug": "remove_item_from_custom_shop_sales_list",
+            "name": "Remove Item From Custom Shop Sales List",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "open_shop",
             "name": "Open Shop",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "close_shop",
             "name": "Close Shop",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "add_new_item_to_inventory_shop_sales_list",
             "name": "Add New Item to Inventory Shop Sales List",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "add_items_to_the_purchase_list",
             "name": "Add Items to the Purchase List",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "add_new_item_to_custom_shop_sales_list",
             "name": "Add New Item to Custom Shop Sales List",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "set_inventory_shop_item_sales_info",
             "name": "Set Inventory Shop Item Sales Info",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "set_item_purchase_info_in_the_purchase_list",
             "name": "Set Item Purchase Info in the Purchase List",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "set_custom_shop_item_sales_info",
             "name": "Set Custom Shop Item Sales Info",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "set_equipment_affix_value",
             "name": "Set Equipment Affix Value",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "remove_equipment_affix",
             "name": "Remove Equipment Affix",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "add_affix_to_equipment",
             "name": "Add Affix to Equipment",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "add_affix_to_equipment_at_specified_id",
             "name": "Add Affix to Equipment at Specified ID",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "replace_equipment_to_the_specified_slot",
@@ -937,58 +937,58 @@
             "stub": false
         },
         {
-            "slug": "set_inventoryitem_drop_contents",
-            "name": "Set InventoryItem Drop Contents",
+            "slug": "set_inventory_item_drop_contents",
+            "name": "Set Inventory Item Drop Content",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "set_inventory_drop_items_currency_amount",
-            "name": "Set Inventory Drop Items/Currency Amount",
+            "name": "Set Inventory Loot Item/Currency Quantity",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "trigger_loot_drop",
             "name": "Trigger Loot Drop",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "set_loot_drop_content",
             "name": "Set Loot Drop Content",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "increase_inventory_item_quantity",
             "name": "Increase Inventory Item Quantity",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "increase_inventory_currency_quantity",
             "name": "Increase Inventory Currency Quantity",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "increase_loot_component_item_quantity",
             "name": "Increase Loot Component Item Quantity",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "increase_loot_component_currency_quantity",
             "name": "Increase Loot Component Currency Quantity",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "increase_maximum_inventory_capacity",
             "name": "Increase Maximum Inventory Capacity",
             "type": "execution",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "set_player_list_for_visible_mini_map_markers",
@@ -1520,21 +1520,21 @@
         },
         {
             "slug": "when_selling_inventory_items_in_the_shop",
-            "name": "When Selling Inventory Items in the Shop",
+            "name": "When Inventory Item is Sold in the Shop",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_custom_shop_item_is_sold",
-            "name": "When Custom Shop Item Is Sold",
+            "name": "When Custom Shop Item Is Sold in the Shop",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_selling_items_to_the_shop",
-            "name": "When selling items to the shop",
+            "name": "When the Shop Buys an Item",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_equipment_is_equipped",
@@ -1552,13 +1552,13 @@
             "slug": "when_equipment_is_initialized",
             "name": "When Equipment Is Initialized",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_equipment_affix_value_changes",
             "name": "When Equipment Affix Value Changes",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_equipment_is_purchased",
@@ -1576,31 +1576,31 @@
             "slug": "when_item_is_lost_from_inventory",
             "name": "When Item Is Lost From Inventory",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_the_quantity_of_inventory_item_changes",
             "name": "When the Quantity of Inventory Item Changes",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_item_is_added_to_inventory",
             "name": "When Item Is Added to Inventory",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_the_quantity_of_inventory_currency_changes",
             "name": "When the Quantity of Inventory Currency Changes",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_items_in_the_inventory_are_used",
-            "name": "When Items in the Inventory Are Used",
+            "name": "When Inventory Item is Used",
             "type": "event",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "when_creation_reaches_patrol_waypoint",
@@ -2302,37 +2302,37 @@
             "slug": "query_inventory_shop_item_sales_info",
             "name": "Query Inventory Shop Item Sales Info",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "query_inventory_shop_item_sales_list",
             "name": "Query Inventory Shop Item Sales List",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "query_shop_purchase_item_list",
             "name": "Query Shop Purchase Item List",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "query_shop_item_purchase_info",
             "name": "Query Shop Item Purchase Info",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "query_custom_shop_item_sales_list",
             "name": "Query Custom Shop Item Sales List",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "query_custom_shop_item_sales_info",
             "name": "Query Custom Shop Item Sales Info",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "query_equipment_tag_list",
@@ -2350,19 +2350,19 @@
             "slug": "get_equipment_affix_list",
             "name": "Get Equipment Affix List",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_equipment_affix_config_id",
             "name": "Get Equipment Affix Config ID",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_equipment_affix_value",
             "name": "Get Equipment Affix Value",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_the_equipment_index_of_the_specified_equipment_slot",
@@ -2374,31 +2374,31 @@
             "slug": "get_inventory_item_quantity",
             "name": "Get Inventory Item Quantity",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_inventory_currency_quantity",
             "name": "Get Inventory Currency Quantity",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_inventory_capacity",
             "name": "Get Inventory Capacity",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_all_currency_from_inventory",
             "name": "Get All Currency From Inventory",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_all_basic_items_from_inventory",
-            "name": "Get all basic items from Inventory",
+            "name": "Get All Inventory Basic Items",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_all_equipment_from_inventory",
@@ -2410,31 +2410,31 @@
             "slug": "get_loot_component_item_quantity",
             "name": "Get Loot Component Item Quantity",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_loot_component_currency_quantity",
             "name": "Get Loot Component Currency Quantity",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_all_equipment_from_loot_component",
             "name": "Get All Equipment from Loot Component",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_all_items_from_loot_component",
             "name": "Get All Items from Loot Component",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_all_currency_from_loot_component",
             "name": "Get All Currency from Loot Component",
             "type": "query",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "get_all_entities_within_the_collision_trigger",
@@ -2596,7 +2596,7 @@
             "slug": "logarithm_operation",
             "name": "Logarithm Operation",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "arccosine_function",
@@ -2620,31 +2620,31 @@
             "slug": "range_limiting_operation",
             "name": "Range Limiting Operation",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "direction_vector_to_rotation",
             "name": "Direction Vector to Rotation",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "calculate_timestamp_from_formatted_time",
             "name": "Calculate Timestamp From Formatted Time",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "calculate_formatted_time_from_timestamp",
             "name": "Calculate Formatted Time From Timestamp",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "calculate_day_of_the_week_from_timestamp",
             "name": "Calculate Day of the Week From Timestamp",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "radians_to_degrees",
@@ -2656,13 +2656,13 @@
             "slug": "addition",
             "name": "Addition",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "subtraction",
             "name": "Subtraction",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "degrees_to_radians",
@@ -2674,25 +2674,25 @@
             "slug": "take_larger_value",
             "name": "Take Larger Value",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "take_smaller_value",
             "name": "Take Smaller Value",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "absolute_value_operation",
             "name": "Absolute Value Operation",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "distance_between_two_coordinate_points",
             "name": "Distance Between Two Coordinate Points",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "logical_not_operation",
@@ -2722,109 +2722,109 @@
             "slug": "exponentiation",
             "name": "Exponentiation",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "modulo_operation",
             "name": "Modulo Operation",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "arithmetic_square_root_operation",
             "name": "Arithmetic Square Root Operation",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "sign_operation",
             "name": "Sign Operation",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "round_to_integer_operation",
             "name": "Round to Integer Operation",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "3d_vector_normalization",
             "name": "3D Vector Normalization",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "3d_vector_addition",
             "name": "3D Vector Addition",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "3d_vector_angle",
             "name": "3D Vector Angle",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "3d_vector_subtraction",
             "name": "3D Vector Subtraction",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "3d_vector_modulo_operation",
             "name": "3D Vector Modulo Operation",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "3d_vector_dot_product",
             "name": "3D Vector Dot Product",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "3d_vector_zoom",
             "name": "3D Vector Zoom",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "3d_vector_cross_product",
             "name": "3D Vector Cross Product",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "3d_vector_rotation",
             "name": "3D Vector Rotation",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "greater_than",
             "name": "Greater Than",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "greater_than_or_equal_to",
             "name": "Greater Than or Equal To",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "less_than",
             "name": "Less Than",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "less_than_or_equal_to",
             "name": "Less Than or Equal To",
             "type": "operation",
-            "stub": true
+            "stub": false
         },
         {
             "slug": "cosine_function",

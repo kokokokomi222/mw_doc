@@ -1,30 +1,66 @@
 <h1 class="operation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Operation Node"><use x="0" y="0" width="1" height="1" href="#operation_icon"/></svg> 3D Vector Addition</h1>
 <p>
-     Calculates the sum of two 3D Vectors
+    Adds two 3D vectors.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> 3D Vector 1</span> (3D Vector) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> 3D Vector 1</span> (3D Vector) - First 3D vector to add.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> 3D Vector 2</span> (3D Vector) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> 3D Vector 2</span> (3D Vector) - Second 3D vector to add.
     </li>
 </ul>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Result</span> (3D Vector) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Result</span> (3D Vector) - Sum of the two vectors.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Use this node to add two 3D vectors.
+    Each component of the vectors are added to produce the result.
+    If the first vector is <code>(a_1, a_2, a_3)</code> and the second vector is <code>(b_1, b_2, b_3)</code>,
+    the result of the addition of the two vectors is <code>(a_1+b_1, a_2+b_2, a_3+b_3)</code>.
+</p>
+<p>
+    Use <a href="?node=3d_vector_subtraction" class="node operation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#operation_icon"/></svg> 3D Vector Subtraction</a> to subtract instead.
+</p>
+
+<h2>Example</h2>
+<p>
+    We have a skill that signals the server node graph.
+    We add the location of the entity with the forward vector of the entity,
+    and create a prefab at that location.
+    As the result, an entity is created 1 meter in front of the character that used the skill.
+    <img src="/mw_doc/image/3d_vector_addition_example.webp" alt="3d vector addition example" class="expandable_img" loading="lazy"/>
+</p>
 
 
+<h2>Performance</h2>
+<p>
+    This node took ~2 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
-
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=3d_vector_subtraction" class="node operation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#operation_icon"/></svg> 3D Vector Subtraction</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/_/3d_vector_addition.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

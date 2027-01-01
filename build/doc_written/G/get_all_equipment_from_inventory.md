@@ -8,6 +8,11 @@ Gets the list of equipments from inventory.
 * [output:Equipment_Index_List] (Integer List) - List of equipment ID of all equipments in the inventory. e.g. `[1, 2, 3]`
 
 # Usage
+Entities in Miliastra can have an inventory component that can hold items.
+Players can interact with their character's inventory
+by opening the inventory menu in the game.
+[image:inventory_demo]
+
 Use this node to get all equipments in an inventory.
 
 # Example
@@ -18,7 +23,7 @@ we equip the equipment to the slot at second row (indexed by 1) and third column
 [image:replace_equipment_to_the_specified_slot_example]
 
 # Notes
-* If [input:Inventory_Owner_Entity] is not an entity,
+* If [input:Inventory_Owner_Entity] does not exist,
   this node raises "Entity does not exist" error and returns the empty list.
 * If [input:Inventory_Owner_Entity] does not have an "Inventory" component,
   this node raises "Entity component does not exist" error and returns the empty list.
@@ -27,7 +32,11 @@ we equip the equipment to the slot at second row (indexed by 1) and third column
 This node took ~3 units to run on average.
 
 # See Also
-* **TO BE ADDED**
+* [node:get_inventory_capacity]
+* [node:get_all_basic_items_from_inventory]
+* [node:get_all_currency_from_inventory]
+* [node:get_inventory_currency_quantity]
+* [node:get_inventory_item_quantity]
 
 # Authors
 * kokokokomi222

@@ -1,0 +1,117 @@
+<h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Remove Item From Custom Shop Sales List</h1>
+<p>
+    Remove a shop item from a custom shop.
+</p>
+
+<h2>Input Parameters</h2>
+<ul>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Shop Owner Entity</span> (Entity) - Entity that has the shop component.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Shop ID</span> (Integer) - ID of the shop in the shop component. e.g. <code>1</code>
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Shop Item ID</span> (Integer) - Shop ID of the item. e.g. <code>2</code>
+    </li>
+</ul>
+
+<h2>Usage</h2>
+<p>
+    Entities can have shop components that can sell or buy items from characters.
+    <a href="?node=open_shop" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Open Shop</a> is used to open the shop for a player.
+    There are two types of shops: inventory shop and custom shop.
+    Inventory shop sells the items in their inventory,
+    while custom shop sells the items configured in the shop template.
+    <img src="/mw_doc/image/shop_demo.webp" alt="shop demo" class="expandable_img" loading="lazy"/>
+</p>
+<p>
+    Each custom shop maintains a sales list,
+    a list of items and the information about each item,
+    such as the sale price of the item,
+    the tab the item belongs to,
+    whether to limit the purchase of the item and what that limit is,
+    sort priority of the item in the shop listing,
+    and whether the item is listed in the shop to be sold.
+    Use this node to remove an item from the sales list of a custom shop.
+</p>
+<p>
+    Use <a href="?node=remove_item_from_inventory_shop_sales_list" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Remove Item From Inventory Shop Sales List</a> instead for an inventory shop.
+</p>
+
+<h2>Example</h2>
+<p>
+    In this example, we have a node graph mounted on an entity
+    with a shop component that has a custom shop.
+    When the tab is selected,
+    we first store the list of all shop item IDs of items in the sales list of the shop.
+    We iterate over the list and remove each item from the sales list.
+    As the result, the shop will have no items left in its sales list.
+    <img src="/mw_doc/image/remove_item_from_customshop_sales_list_example.webp" alt="remove item from customshop sales list example" class="expandable_img" loading="lazy"/>
+</p>
+
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Shop Owner Entity</span> does not exist,
+        this node raises "Entity does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Shop Owner Entity</span> does not have a shop component,
+        this node raises "Entity component does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Shop ID</span> is not an ID of a shop, this node is no-op.
+    </li>
+    <li>
+        If the shop is not a custom shop, this node is no-op.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Shop Item ID</span> is not an ID of a shop item, this node is no-op.
+    </li>
+    <li>
+        This node does not change the shop item ID of any existing shop items of this shop.
+        For example, if the shop was configured to sell 4 items,
+        the shop will start with the shop ID list <code>[1, 2, 3, 4]</code>.
+        If the shop item with ID 3 was removed with this node,
+        the shop's ID list will now be <code>[1, 2, 4]</code>.
+        If a new item is added using <a href="?node=add_new_item_to_custom_shop_sales_list" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Add New Item to Custom Shop Sales List</a>,
+        the shop ID of the new item is <code>5</code>.
+    </li>
+</ul>
+
+<h2>Performance</h2>
+<p>
+    This node took ~4 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
+
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=add_new_item_to_custom_shop_sales_list" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Add New Item to Custom Shop Sales List</a>
+    </li>
+    <li>
+        <a href="?node=set_custom_shop_item_sales_info" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Custom Shop Item Sales Info</a>
+    </li>
+    <li>
+        <a href="?node=query_custom_shop_item_sales_list" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Query Custom Shop Item Sales List</a>
+    </li>
+    <li>
+        <a href="?node=query_custom_shop_item_sales_info" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Query Custom Shop Item Sales Info</a>
+    </li>
+    <li>
+        <a href="?node=when_custom_shop_item_is_sold" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Custom Shop Item Is Sold in the Shop</a>
+    </li>
+</ul>
+
+<h2>Credits</h2>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/R/remove_item_from_custom_shop_sales_list.md">See Edit History</a></p>
+    <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

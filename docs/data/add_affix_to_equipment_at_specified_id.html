@@ -1,32 +1,126 @@
 <h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Add Affix to Equipment at Specified ID</h1>
 <p>
-     Add a preconfigured Affix at the specified Affix ID on the Equipment instance, with the option to overwrite the Affix value
+    Adds an affix to equipment at a specified index.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Equipment ID</span> (Integer) - Integer ID generated during Equipment Initialization to identify the equipment instance
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Equipment ID</span> (Integer) - ID of the equipment. e.g. <code>3</code>
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Affix Config ID</span> (Config ID) - The Config ID of the preconfigured Affix defined in Equipment Data Management
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Affix Config ID</span> (Config ID) - Configuration ID of the affix to set, as seen in Manage Equipment Data. e.g. <code>1132462081</code>
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Insert ID</span> (Integer) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Insert ID</span> (Integer) - Index of the affix to insert at. This is 0-indexed.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Overwrite Affix Value</span> (Boolean) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Overwrite Affix Value</span> (Boolean) - <code>Yes</code> if the affix value should be set by this node.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Affix Value</span> (Floating Point Numbers) - Can overwrite the value on a pre-configured Affix
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Affix Value</span> (Floating Point Numbers) - Value to set for the affix.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Equipments can have affixes,
+    which can provide the character with attribute bonus, unit status, or custom effect using a node graph.
+    Equipment affixes can be configured at Manage Equipment Data and be seen in-game.
+    <img src="/mw_doc/image/affix_demo.webp" alt="affix demo" class="expandable_img" loading="lazy"/>
+</p>
+<p>
+    Use this node to add an affix to equipment at a specified index.
+    The index is 0-indexed, so <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Insert ID</span> should be 0 to add the new affix at the front of the affix list.
+    Use <a href="?node=add_affix_to_equipment" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Add Affix to Equipment</a> instead to add the new affix at the end of the affix list.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we are making an affix reroll system.
+    When the player selects the tab,
+    the equipment that is equipped at the top left slot of the player's character
+    will reroll one of the affix into a new random affix.
+</p>
+<p>
+    First, we get the equipment from the slot and get the equipment's affix list.
+    We get a random index of the list and store it to a local variable,
+    which will be the index of the affix that we will reroll.
+</p>
+<p>
+    Next, we remove the affix at the index that was randomly selected.
+</p>
+<p>
+    Finally, we pick a random affix configuration from a list
+    and add that new affix to the index we removed the old affix from.
+    <img src="/mw_doc/image/add_affix_to_equipment_at_specified_id_example.webp" alt="add affix to equipment at specified id example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Equipment Index</span> is not an ID of equipment instance,
+        this node is no-op.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Affix Config ID</span> is not a configuration ID of an affix,
+        this node is no-op.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Insert ID</span> is negative,
+        this node is no-op.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Insert ID</span> is greater than the number of affixes on the equipment,
+        this node is no-op.
+    </li>
+    <li>
+        If the equipment already has 8 affixes, this node is no-op.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Overwrite Affix Value</span> is <code>Yes</code>
+        and <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Affix Value</span> is out of range of
+        the configured range for the affix in Manage Equipment data,
+        this node overrides the affix value to the out-of-range value.
+        In particular, negative values also overrides successfully.
+    </li>
+    <li>
+        For basic attribute percentage values,
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Affix Value</span> is not in the unit of percentage.
+        For example, setting <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Affix Value</span> to <code>10</code> for "ATK Adjustment Rate"
+        yields 1000% ATK, increasing the attack by 10 times the base ATK.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~25 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=add_affix_to_equipment" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Add Affix to Equipment</a>
+    </li>
+    <li>
+        <a href="?node=set_equipment_affix_value" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Equipment Affix Value</a>
+    </li>
+    <li>
+        <a href="?node=remove_equipment_affix" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Remove Equipment Affix</a>
+    </li>
+    <li>
+        <a href="?node=get_equipment_affix_list" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Equipment Affix List</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/A/add_affix_to_equipment_at_specified_id.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

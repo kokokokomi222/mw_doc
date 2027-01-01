@@ -37,10 +37,14 @@
     <li>
         Miliastra uses 32-bit signed integer,
         so it can only represent integers between -2,147,483,648 and 2,147,483,647, inclusive of both ends.
-        If the result of multiplication is greater than the maximum value representable by 32-bit integer,
+        If the result of the multiplication is greater than the maximum value representable by 32-bit integer,
         it will overflow and yield unexpected result.
         For example, if <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> A</span> is <code>50000</code> and <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> B</span> is <code>50000</code>, this node outputs <code>-1794967296</code>.
         It can also underflow if the result is too small.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> A</span> or <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> B</span> is <code>NaN</code> (not a number),
+        this node returns <code>NaN</code>.
     </li>
     <li>
         Miliastra uses 32-bit floating point number,
@@ -70,6 +74,6 @@ First execution of a node within a node graph execution tends to take a bit long
 
 <h2>Credits</h2>
     <p>Written by: kokokokomi222</p>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
     <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/M/multiplication.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

@@ -1,26 +1,105 @@
 <h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Increase Inventory Currency Quantity</h1>
 <p>
-     Modify the amount of a specified currency in the player's inventory. This will add the specified increase value to the current amount, and the increase value can be negative.
+    Changes the amount of a currency in an inventory.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> (Entity) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> (Entity) - Entity with an inventory component.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Currency Config ID</span> (Config ID) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Currency Config ID</span> (Config ID) - Configuration ID of the currency to change, as configured in Currency and Inventory. e.g. <code>1115684865</code>
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Increase Value</span> (Integer) - The changed value = original value + increase value
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Increase Value</span> (Integer) - The value to add to the amount of the currency. Positive value will increase the amount of the currency. Negative value will decrease the amount of the currency.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Entities in Miliastra can have an inventory component that can hold items.
+    The inventory component can additionally hold currencies.
+    Players can interact with their character's inventory
+    and see the amounts of currencies they are holding
+    by opening the inventory menu in the game.
+    <img src="/mw_doc/image/currency_demo.webp" alt="currency demo" class="expandable_img" loading="lazy"/>
+</p>
+<p>
+    Use this node to change the amount of a currency in an inventory.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we give 100 currency (with configuration ID <code>1115684865</code>)
+    to the character that selects the tab.
+    <img src="/mw_doc/image/increase_inventory_currency_quantity_example.webp" alt="increase inventory currency quantity example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> does not exist,
+        this node raises "Entity does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> does not have an inventory component,
+        this node raises "Entity component does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Currency Config ID</span> is not a configuration ID of a currency,
+        this node raises "Configuration ID does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Increase Value</span> is <code>0</code>,
+        this node does not trigger <a href="?node=when_the_quantity_of_inventory_currency_changes" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When the Quantity of Inventory Currency Changes</a>.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Increase Value</span> would change the amount of the currency to negative,
+        the amount of the currency in the inventory is set to 0.
+        For example, if there are 100 coins in an inventory,
+        and we attempt to remove 120 coins using this node,
+        there will be 0 coins left in the inventory
+        and trigger <a href="?node=when_the_quantity_of_inventory_currency_changes" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When the Quantity of Inventory Currency Changes</a>
+        with the currency change value as <code>-100</code>.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Increase Value</span> would change the amount of the currency
+        to be greater than or equal to 10000000 (ten million), this node is no-op.
+        In particular, this node does not set the amount of the currency
+        to the maximum value, 9999999.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~10 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=get_inventory_currency_quantity" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Inventory Currency Quantity</a>
+    </li>
+    <li>
+        <a href="?node=get_all_currency_from_inventory" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get All Currency From Inventory</a>
+    </li>
+    <li>
+        <a href="?node=when_the_quantity_of_inventory_currency_changes" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When the Quantity of Inventory Currency Changes</a>
+    </li>
+    <li>
+        <a href="?node=increase_inventory_item_quantity" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Increase Inventory Item Quantity</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/I/increase_inventory_currency_quantity.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

@@ -25,7 +25,7 @@
     When it receives <code>Music Volume Change</code> signal,
     where <code>volume</code> is a floating point number ranging from <code>0</code> to <code>100</code>,
     it computes the reasonable amplitude scale for the requested volume change
-    (the formula used here is <code>100 * 10^((100-volume)*0.015)</code>)
+    (the formula used here is <code>100 * 10^((volume-100)*0.015)</code>)
     and use this node to change the music volume for the player.
     <img src="/mw_doc/image/adjust_player_background_music_volume_example.webp" alt="adjust player background music volume example" class="expandable_img" loading="lazy"/>
 </p>
@@ -71,6 +71,6 @@ First execution of a node within a node graph execution tends to take a bit long
 
 <h2>Credits</h2>
     <p>Written by: kokokokomi222</p>
-    <p>Last updated: 2026-10-20 (v7.1)</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
     <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/A/adjust_player_background_music_volume.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

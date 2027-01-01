@@ -4,10 +4,13 @@ import language_tool_python as ltp
 IGNORED_RULES = {
     'ENGLISH_WORD_REPEAT_BEGINNING_RULE',
     'WHITESPACE_RULE',
+    'DATE_NEW_YEAR',
+    'MISSING_COMMA_AFTER_YEAR',
 }
 IGNORED_MATCH = {
     ('activate_disable_extra_push_collision', 'HAVE_PART_AGREEMENT', 'extra push collision component'),
     ('allow_forbid_player_to_revive', 'ALLOW_TO_DO', 'Allow Revive'),
+    ('calculate_timestamp_from_formatted_time', 'TWELFTH_OF_NEVER', 'such as April 31'),
     ('get_entities_with_specified_prefab_on_the_field', 'MORFOLOGIK_RULE_EN_US', 'num_coins_left'),
     ('get_entity_type', 'KIND_OF_A', 'Returns the type of an entity'),
     ('get_specified_type_of_entities_on_the_field', 'MORFOLOGIK_RULE_EN_US', 'num_creatures_left'),
@@ -24,12 +27,14 @@ IGNORED_MATCH = {
     ('request_random_mirrored_save', 'OTHER_OTHERS', 'shared with other mirrored save retrieval nodes'),
     ('request_random_mirrored_save_in_corresponding_primary_key_range', 'OTHER_OTHERS', 'shared with other mirrored save retrieval nodes'),
     ('request_specified_player_mirrored_save', 'OTHER_OTHERS', 'shared with other mirrored save retrieval nodes'),
+    ('set_inventory_drop_items_currency_amount', 'LOOT_LOT', 'Drops a loot of an item'),
     ('switch_current_interface_layout', 'NOUN_VERB_CONFUSION', "back to layout A"),
     ('weighted_random', 'I_LOWERCASE', 'this node outputting i is'),
     ('when_hp_is_recovered', 'A_INFINITIVE', 'a heal overflows'),
     ('when_initiating_hp_recovery', 'A_INFINITIVE', 'a heal overflows'),
     ('when_mirrored_save_is_retrieved', 'UPPERCASE_SENTENCE_START', 'and the result'),
     ('when_player_teleport_completes', 'SUBJECT_VERB_AGREEMENT_PLURAL', 'teleport is finished'),
+    ('when_the_quantity_of_inventory_item_changes', 'COMMA_PARENTHESIS_WHITESPACE', 'Quantity", ., Pick Up'),
     ('when_unit_status_ends', 'COMMA_PARENTHESIS_WHITESPACE', '"Remove Unit Status", ., No'),
     ('write_by_bit', 'UPPERCASE_SENTENCE_START', 'where "n" is'),
     ('write_by_bit', 'MORFOLOGIK_RULE_EN_US', 'Da Spud Lord'),
@@ -38,6 +43,7 @@ IGNORED_MATCH = {
     (None, 'EN_UNPAIRED_QUOTES', '""b"-th bit"'),
     (None, 'MORFOLOGIK_RULE_EN_US', '""b"-th bit"'),
     (None, 'UPPERCASE_SENTENCE_START', 'and many more'),
+    (None, 'PRP_MD_NN', 'can also underflow'),
 }
 CUSTOM_WORDS = [
     'Miliastra',
@@ -90,6 +96,8 @@ CUSTOM_WORDS = [
     'arccos',
     'arctan',
     'nameplate',
+    'underflow',
+    'reroll',
 ]
 ltp_tool = ltp.LanguageTool('en-US', new_spellings=CUSTOM_WORDS)
 

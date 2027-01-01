@@ -1,26 +1,99 @@
 <h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Remove Item From Purchase List</h1>
 <p>
-     Remove items from the purchase list
+    Removes an item from a shop's purchase list.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Shop Owner Entity</span> (Entity) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Shop Owner Entity</span> (Entity) - Entity that has the shop component.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Shop ID</span> (Integer) - The Shop ID corresponding to the Shop component on the Shop Owner Entity
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Shop ID</span> (Integer) - ID of the shop in the shop component. e.g. <code>1</code>
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Shop Item Config ID</span> (Config ID) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Shop Item Config ID</span> (Config ID) - Configuration ID of the item to remove. e.g. <code>1107296257</code>
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Entities can have shop components that can sell or buy items from characters.
+    <a href="?node=open_shop" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Open Shop</a> is used to open the shop for a player.
+    There are two types of shops: inventory shop and custom shop.
+    Inventory shop sells the items in their inventory,
+    while custom shop sells the items configured in the shop template.
+    <img src="/mw_doc/image/shop_demo.webp" alt="shop demo" class="expandable_img" loading="lazy"/>
+</p>
+<p>
+    Each shop maintains a purchase list,
+    a list of items and the information about each item,
+    such as the purchase price of the item
+    and whether the item can be purchased by the shop.
+    Use this node to remove an item from the purchase list of a shop.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we have a node graph mounted on an entity with a shop component.
+    When the tab is selected,
+    we first store the list of all configuration IDs of items in the purchase list of the shop.
+    We iterate over the list and remove each item from the purchase list.
+    As the result, the shop will have no items left in its purchase list.
+    <img src="/mw_doc/image/remove_item_from_purchase_list_example.webp" alt="remove item from purchase list example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Shop Owner Entity</span> does not exist,
+        this node raises "Entity does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Shop Owner Entity</span> does not have a shop component,
+        this node raises "Entity component does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Shop ID</span> is not an ID of a shop, this node is no-op.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Shop Item Config ID</span> is not a configuration ID of an item
+        in the purchase list of the shop, this node is no-op.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~4 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=add_items_to_the_purchase_list" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Add Items to the Purchase List</a>
+    </li>
+    <li>
+        <a href="?node=set_item_purchase_info_in_the_purchase_list" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Item Purchase Info in the Purchase List</a>
+    </li>
+    <li>
+        <a href="?node=query_shop_purchase_item_list" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Query Shop Purchase Item List</a>
+    </li>
+    <li>
+        <a href="?node=query_shop_item_purchase_info" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Query Shop Item Purchase Info</a>
+    </li>
+    <li>
+        <a href="?node=when_selling_items_to_the_shop" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When the Shop Buys an Item</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/R/remove_item_from_purchase_list.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

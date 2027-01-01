@@ -1,35 +1,154 @@
 <h1 class="event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Event Node"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When the Quantity of Inventory Item Changes</h1>
 <p>
-     This event is triggered when the quantity of Items in the Inventory changes. The Owner of the Inventory Component will receive it
+    Triggers when the number of an item changes in an inventory.
 </p>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Item Owner Entity</span> (Entity) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Item Owner Entity</span> (Entity) - Entity with an inventory component.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Item Owner GUID</span> (GUID) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Item Owner GUID</span> (GUID) - GUID of the above entity. <code>0</code> if the entity was created dynamically.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Item Config ID</span> (Config ID) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Item Config ID</span> (Config ID) - Configuration ID of the item that changed quantity. e.g. <code>1107296257</code>
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Pre-Change Quantity</span> (Integer) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Pre-Change Quantity</span> (Integer) - Number of the item in the inventory before the change.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Post-Change Quantity</span> (Integer) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Post-Change Quantity</span> (Integer) - Number of the item in the inventory after the change.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Reason for Change</span> (Enumeration) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Reason for Change</span> (Enumeration) - One of <code>Destroy</code>, <code>Discard</code>, <code>Use</code>, <code>Defeat Drops</code>, <code>Shop Trade</code>, <code>Node Graph Operation</code>, <code>Pick Up</code>, <code>Default</code>. See notes for detail.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Entities in Miliastra can have an inventory component that can hold items.
+    Players can interact with their character's inventory
+    by opening the inventory menu in the game.
+    <img src="/mw_doc/image/inventory_demo.webp" alt="inventory demo" class="expandable_img" loading="lazy"/>
+</p>
+<p>
+    Use this node to listen to the event
+    when the number of an item changes in an inventory.
+</p>
+<p>
+    It is important that this node must be in an item node graph,
+    not the entity node graph mounted to the entity with the inventory component.
+    This is configured in the item detail panel.
+    <img src="/mw_doc/image/item_node_graph_configure.webp" alt="item node graph configure" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we have an item node graph mounted on an item.
+    If the changed item has a certain configuration ID, and the reason for the change was <code>Discard</code>,
+    then we print the number of discarded item.
+    <img src="/mw_doc/image/when_the_quantity_of_inventory_item_changes_example.webp" alt="when the quantity of inventory item changes example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        The official documentation says
+        "The Owner of the Inventory Component will receive it", but this is not true.
+        This node must be in an item node graph, mounted to the item.
+        This node does not trigger in an entity node graph.
+    </li>
+    <li>
+        This node triggers when an entity is created
+        with an inventory component configured with the item.
+        In particular, it also triggers when a character is created
+        with an inventory component configured with the item.
+    </li>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Reason for Change</span> outputs as described below:
+        <table><tbody>
+          <tr>
+              <th>Reason for Change</th>
+              <th>Description</th>
+          </tr>
+          <tr>
+              <td>Destroy</td>
+              <td>This output could not be produced in testing.</td>
+          </tr>
+          <tr>
+              <td>Discard</td>
+              <td>Occurs when the item is discarded from a character.</td>
+          </tr>
+          <tr>
+              <td>Use</td>
+              <td>Occurs when the item is used by a character.</td>
+          </tr>
+          <tr>
+              <td>Defeat Drops</td>
+              <td>
+                  Occurs when a character is destroyed and lose their inventory.
+                  This node does not trigger if the character's inventory template has
+                  "Destruction Debris" configured as "Save".
+                  This node does not appear to trigger for creations.
+              </td>
+          </tr>
+          <tr>
+              <td>Shop Trade</td>
+              <td>
+                  Occurs when a player purchases or sells an item at a shop.
+                  This node triggers twice,
+                  once for the player and once for the shop entity.
+              </td>
+          </tr>
+          <tr>
+              <td>Node Graph Operation</td>
+              <td>
+                  Occurs when the number of the item is changed by 
+                  <a href="?node=increase_inventory_item_quantity" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Increase Inventory Item Quantity</a>.
+              </td>
+          </tr>
+          <tr>
+              <td>Pick Up</td>
+              <td>Occurs when the character picks up the item from a loot.</td>
+          </tr>
+          <tr>
+              <td>Default</td>
+              <td>Occurs when an entity is created with the item in the inventory.</td>
+          </tr>
+        </tbody></table>
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~4 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=when_item_is_added_to_inventory" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Item Is Added to Inventory</a>
+    </li>
+    <li>
+        <a href="?node=when_item_is_lost_from_inventory" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Item Is Lost From Inventory</a>
+    </li>
+    <li>
+        <a href="?node=when_items_in_the_inventory_are_used" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Inventory Item is Used</a>
+    </li>
+    <li>
+        <a href="?node=when_the_quantity_of_inventory_currency_changes" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When the Quantity of Inventory Currency Changes</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/W/when_the_quantity_of_inventory_item_changes.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

@@ -1,27 +1,113 @@
 <h1 class="operation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Operation Node"><use x="0" y="0" width="1" height="1" href="#operation_icon"/></svg> Calculate Day of the Week From Timestamp</h1>
 <p>
-     Converts a timestamp to the day of the week
+    Converts a timestamp to the day of the week.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Timestamp</span> (Integer) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Timestamp</span> (Integer) - <a class="outbound_link" href="https://en.wikipedia.org/wiki/Unix_time">Unix time</a>, number of seconds since 00:00:00 UTC+0 on January 1, 1970.
     </li>
 </ul>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Weekday</span> (Integer) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Day</span> (Integer) - Ranges from 1 to 7, 1 representing Monday. See usage below for detail.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    This node returns the day of the week, given a timestamp from
+    <a href="?node=query_timestamp_utc0" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Query Timestamp (UTC+0)</a> or <a href="?node=calculate_timestamp_from_formatted_time" class="node operation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#operation_icon"/></svg> Calculate Timestamp From Formatted Time</a>.
+</p>
+<p>
+    <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Day</span> values are as follows:
+    <table><tbody>
+    <tr>
+        <th>Output value</th>
+        <th>Day of the week</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Monday</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Tuesday</td>
+    </tr>
+    <tr>
+        <td>3</td>
+        <td>Wednesday</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>Thursday</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Friday</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Saturday</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>Sunday</td>
+    </tr>
+    </tbody></table>
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, the node graph prints the current day of the week.
+    <img src="/mw_doc/image/calculate_day_of_the_week_from_timestamp_example.webp" alt="calculate day of the week from timestamp example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        The output was renamed from "Weekday" to "Day".
+    </li>
+    <li>
+        Note that the output is for UTC+0,
+        so you may have to account for timezone differences
+        by adding/subtracting from the timestamp.
+        Add correction by using <a href="?node=query_server_time_zone" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Query Server Time Zone</a>.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~1 unit to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=query_timestamp_utc0" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Query Timestamp (UTC+0)</a>
+    </li>
+    <li>
+        <a href="?node=query_server_time_zone" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Query Server Time Zone</a>
+    </li>
+    <li>
+        <a href="?node=calculate_formatted_time_from_timestamp" class="node operation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#operation_icon"/></svg> Calculate Formatted Time From Timestamp</a>
+    </li>
+    <li>
+        <a href="?node=calculate_timestamp_from_formatted_time" class="node operation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#operation_icon"/></svg> Calculate Timestamp From Formatted Time</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/C/calculate_day_of_the_week_from_timestamp.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

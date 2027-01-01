@@ -1,29 +1,85 @@
 <h1 class="event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Event Node"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When the Quantity of Inventory Currency Changes</h1>
 <p>
-     This event is triggered when the amount of Inventory Currency changes. The Owner of the Inventory Component will receive it
+    Triggers when the amount of a currency changes in an inventory.
 </p>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Currency Owner Entity</span> (Entity) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Currency Owner Entity</span> (Entity) - Entity with an inventory component.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Currency Owner GUID</span> (GUID) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Currency Owner GUID</span> (GUID) - GUID of the above entity. <code>0</code> if the entity was created dynamically.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Currency Config ID</span> (Config ID) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Currency Config ID</span> (Config ID) - Configuration ID of the currency that changed, as configured in Currency and Inventory. e.g. <code>1115684865</code>
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Currency Change Value</span> (Integer) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Currency Change Value</span> (Integer) - The amount of changes of the currency. This value can be negative if the amount of currency decreased.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Entities in Miliastra can have an inventory component that can hold items.
+    The inventory component can additionally hold currencies.
+    Players can interact with their character's inventory
+    and see the amounts of currencies they are holding
+    by opening the inventory menu in the game.
+    <img src="/mw_doc/image/currency_demo.webp" alt="currency demo" class="expandable_img" loading="lazy"/>
+</p>
+<p>
+    Use this node to listen to the event
+    when the amount of currency changes in an inventory.
+    Mount this node to the entity that mounts the inventory component.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we check whether the inventory owner gained more than 10000 of a certain currency.
+    If they did, we print <code>"Gained a lot of mora!"</code>.
+    <img src="/mw_doc/image/when_the_quantity_of_inventory_currency_changes_example.webp" alt="when the quantity of inventory currency changes example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Currency Owner Entity</span> and <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Currency Owner GUID</span> may not be the same as the self entity,
+        if it was forwarded by <a href="?node=forwarding_event" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Forwarding Event</a>.
+    </li>
+    <li>
+        This node triggers when an entity is created
+        with an inventory component configured with currencies.
+        In particular, it also triggers when a character is created
+        with an inventory component configured with currencies.
+    </li>
+    <li>
+        This node does not trigger
+        if <a href="?node=increase_inventory_currency_quantity" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Increase Inventory Currency Quantity</a> is called
+        with increase value set to <code>0</code>.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~3 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=when_the_quantity_of_inventory_item_changes" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When the Quantity of Inventory Item Changes</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/W/when_the_quantity_of_inventory_currency_changes.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

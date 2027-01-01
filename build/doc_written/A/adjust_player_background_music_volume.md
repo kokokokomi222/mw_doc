@@ -14,7 +14,7 @@ In this example, we have a node graph mounted on the player.
 When it receives `Music Volume Change` signal,
 where `volume` is a floating point number ranging from `0` to `100`,
 it computes the reasonable amplitude scale for the requested volume change
-(the formula used here is `100 * 10^((100-volume)*0.015)`)
+(the formula used here is `100 * 10^((volume-100)*0.015)`)
 and use this node to change the music volume for the player.
 [image:adjust_player_background_music_volume_example]
 

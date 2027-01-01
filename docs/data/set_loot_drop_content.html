@@ -1,23 +1,93 @@
 <h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Loot Drop Content</h1>
 <p>
-     Configure the Loot drop data in the Loot Component on the Dropper Entity in Dictionary format
+    Sets the loot content of a trophies component.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Dropper Entity</span> (Entity) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Dropper Entity</span> (Entity) - Entity with a trophies component.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Drop Dictionary</span> (Dictionary) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Drop Dictionary</span> (Dictionary) - Dictionary of items and currencies to drop. Keys are configuration IDs of item/currency. Values are amount of the item/currency.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Loot is an entity that holds items.
+    Characters can pick up the loot and add the items to their inventory.
+    Entities can be configured to drop a loot on their destruction
+    using the trophies component.
+    Loot can also be placed as an entity with a loot component.
+    <img src="/mw_doc/image/loot_config.webp" alt="loot config" class="expandable_img" loading="lazy"/>
+</p>
+<p>
+    Use this node to set the loot content of the trophies component of an entity.
+    This node will completely override the current content in the trophies component,
+    removing all items and currencies previously in it.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we have a character skill that sends a signal.
+    When the signal is received,
+    we set the loot content of the trophies components of creations
+    that are 10 meters within the character that used the skill.
+    The loot that drops when the creation is destroyed
+    will now contain exactly 100 of a currency (with configuration ID <code>1115684865</code>)
+    and 5 of an item (with configuration ID <code>1107296257</code>)
+    and nothing else.
+    <img src="/mw_doc/image/set_loot_drop_content_example.webp" alt="set loot drop content example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Dropper Entity</span> does not exist,
+        this node raises "Entity does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Dropper Entity</span> does not have a trophies component,
+        this node raises "Entity component does not exist" error.
+    </li>
+    <li>
+        If a key of <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Drop Dictionary</span> is
+        not a configuration ID of an item or a currency,
+        this dictionary entry is ignored.
+    </li>
+    <li>
+        If a value of <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Drop Dictionary</span> is not positive,
+        this dictionary entry is ignored.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~8 units to run on average with 5 entries in <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Drop Dictionary</span>.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=set_inventory_drop_items_currency_amount" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Inventory Loot Item/Currency Quantity</a>
+    </li>
+    <li>
+        <a href="?node=set_inventory_item_drop_contents" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Inventory Item Drop Content</a>
+    </li>
+    <li>
+        <a href="?node=trigger_loot_drop" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Trigger Loot Drop</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/S/set_loot_drop_content.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

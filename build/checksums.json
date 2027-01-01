@@ -31,8 +31,8 @@
     },
     "division": {
         "written": true,
-        "checksum": 1516508097,
-        "date": "2026-02-22"
+        "checksum": 2394604367,
+        "date": "2027-01-01"
     },
     "double_branch": {
         "written": true,
@@ -101,8 +101,8 @@
     },
     "multiplication": {
         "written": true,
-        "checksum": 1551311829,
-        "date": "2026-02-22"
+        "checksum": 2248918506,
+        "date": "2027-01-01"
     },
     "pi": {
         "written": true,
@@ -121,8 +121,8 @@
     },
     "query_server_time_zone": {
         "written": true,
-        "checksum": 677303071,
-        "date": "2026-02-22"
+        "checksum": 1275910192,
+        "date": "2027-01-01"
     },
     "query_timestamp_utc0": {
         "written": true,
@@ -315,9 +315,9 @@
         "date": "2026-02-22"
     },
     "absolute_value_operation": {
-        "written": false,
-        "checksum": 1083309582,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3639634916,
+        "date": "2027-01-01"
     },
     "activate_basic_motion_device": {
         "written": true,
@@ -385,19 +385,19 @@
         "date": "2026-04-07"
     },
     "addition": {
-        "written": false,
-        "checksum": 1193942551,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3271045922,
+        "date": "2027-01-01"
     },
     "add_affix_to_equipment": {
-        "written": false,
-        "checksum": 3556869799,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 4070546478,
+        "date": "2027-01-01"
     },
     "add_affix_to_equipment_at_specified_id": {
-        "written": false,
-        "checksum": 3568597194,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1568370258,
+        "date": "2027-01-01"
     },
     "add_character_skill": {
         "written": false,
@@ -405,19 +405,19 @@
         "date": "2026-02-22"
     },
     "add_items_to_the_purchase_list": {
-        "written": false,
-        "checksum": 546954123,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3428475441,
+        "date": "2027-01-01"
     },
     "add_new_item_to_custom_shop_sales_list": {
-        "written": false,
-        "checksum": 1476435371,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2223496774,
+        "date": "2027-01-01"
     },
     "add_new_item_to_inventory_shop_sales_list": {
-        "written": false,
-        "checksum": 3878589623,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2695176873,
+        "date": "2027-01-01"
     },
     "add_sound_effect_player": {
         "written": true,
@@ -441,8 +441,8 @@
     },
     "add_unit_status": {
         "written": true,
-        "checksum": 2146683609,
-        "date": "2026-12-15"
+        "checksum": 4094023710,
+        "date": "2027-01-01"
     },
     "add_unit_tag_to_entity": {
         "written": false,
@@ -451,8 +451,8 @@
     },
     "adjust_player_background_music_volume": {
         "written": true,
-        "checksum": 4293233116,
-        "date": "2026-10-20"
+        "checksum": 2700309790,
+        "date": "2027-01-01"
     },
     "adjust_specified_sound_effect_player": {
         "written": true,
@@ -480,9 +480,9 @@
         "date": "2026-12-15"
     },
     "arithmetic_square_root_operation": {
-        "written": false,
-        "checksum": 4142022588,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3367325890,
+        "date": "2027-01-01"
     },
     "assemble_structure": {
         "written": true,
@@ -510,19 +510,19 @@
         "date": "2026-03-15"
     },
     "calculate_day_of_the_week_from_timestamp": {
-        "written": false,
-        "checksum": 478241502,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1878435335,
+        "date": "2027-01-01"
     },
     "calculate_formatted_time_from_timestamp": {
-        "written": false,
-        "checksum": 411054801,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3769278144,
+        "date": "2027-01-01"
     },
     "calculate_timestamp_from_formatted_time": {
-        "written": false,
-        "checksum": 1493857323,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1235434885,
+        "date": "2027-01-01"
     },
     "change_achievement_progress_tally": {
         "written": false,
@@ -580,9 +580,9 @@
         "date": "2026-02-22"
     },
     "close_shop": {
-        "written": false,
-        "checksum": 3280531346,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1143322391,
+        "date": "2027-01-01"
     },
     "close_specified_sound_effect_player": {
         "written": true,
@@ -635,14 +635,14 @@
         "date": "2026-02-22"
     },
     "direction_vector_to_rotation": {
-        "written": false,
-        "checksum": 784008522,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2891668229,
+        "date": "2027-01-01"
     },
     "distance_between_two_coordinate_points": {
-        "written": false,
-        "checksum": 2060906766,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 292026645,
+        "date": "2027-01-01"
     },
     "enable_disable_pathfinding_obstacle": {
         "written": false,
@@ -655,9 +655,9 @@
         "date": "2026-02-22"
     },
     "exponentiation": {
-        "written": false,
-        "checksum": 1432286085,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2785333070,
+        "date": "2027-01-01"
     },
     "get_active_character_of_specified_player": {
         "written": false,
@@ -670,9 +670,9 @@
         "date": "2026-12-15"
     },
     "get_all_basic_items_from_inventory": {
-        "written": false,
-        "checksum": 2305955480,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3015181180,
+        "date": "2027-01-01"
     },
     "get_all_character_entities_of_specified_player": {
         "written": true,
@@ -680,14 +680,14 @@
         "date": "2026-11-04"
     },
     "get_all_currency_from_inventory": {
-        "written": false,
-        "checksum": 715661593,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1181018739,
+        "date": "2027-01-01"
     },
     "get_all_currency_from_loot_component": {
-        "written": false,
-        "checksum": 1257720700,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2504233856,
+        "date": "2027-01-01"
     },
     "get_all_entities_on_the_field": {
         "written": true,
@@ -701,18 +701,18 @@
     },
     "get_all_equipment_from_inventory": {
         "written": true,
-        "checksum": 1431713927,
-        "date": "2026-04-04"
+        "checksum": 2581637258,
+        "date": "2027-01-01"
     },
     "get_all_equipment_from_loot_component": {
-        "written": false,
-        "checksum": 2014100435,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1924176494,
+        "date": "2027-01-01"
     },
     "get_all_items_from_loot_component": {
-        "written": false,
-        "checksum": 1326497585,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2210816151,
+        "date": "2027-01-01"
     },
     "get_character_attribute": {
         "written": false,
@@ -820,19 +820,19 @@
         "date": "2026-03-15"
     },
     "get_equipment_affix_config_id": {
-        "written": false,
-        "checksum": 3777962663,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3699630805,
+        "date": "2027-01-01"
     },
     "get_equipment_affix_list": {
-        "written": false,
-        "checksum": 3291609465,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3991379751,
+        "date": "2027-01-01"
     },
     "get_equipment_affix_value": {
-        "written": false,
-        "checksum": 1630540363,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1888275266,
+        "date": "2027-01-01"
     },
     "get_faction_settlementranking_value": {
         "written": false,
@@ -850,19 +850,19 @@
         "date": "2026-11-04"
     },
     "get_inventory_capacity": {
-        "written": false,
-        "checksum": 15505038,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1998915357,
+        "date": "2027-01-01"
     },
     "get_inventory_currency_quantity": {
-        "written": false,
-        "checksum": 3642072261,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2866590232,
+        "date": "2027-01-01"
     },
     "get_inventory_item_quantity": {
-        "written": false,
-        "checksum": 1561774207,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 210827135,
+        "date": "2027-01-01"
     },
     "get_list_of_entities_owned_by_the_entity": {
         "written": true,
@@ -895,14 +895,14 @@
         "date": "2026-10-20"
     },
     "get_loot_component_currency_quantity": {
-        "written": false,
-        "checksum": 2984792689,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2620679172,
+        "date": "2027-01-01"
     },
     "get_loot_component_item_quantity": {
-        "written": false,
-        "checksum": 2785643713,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1144762272,
+        "date": "2027-01-01"
     },
     "get_object_attribute": {
         "written": false,
@@ -1030,14 +1030,14 @@
         "date": "2026-12-15"
     },
     "greater_than": {
-        "written": false,
-        "checksum": 3250339625,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 95318558,
+        "date": "2027-01-01"
     },
     "greater_than_or_equal_to": {
-        "written": false,
-        "checksum": 874304856,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1865684104,
+        "date": "2027-01-01"
     },
     "hp_loss": {
         "written": true,
@@ -1060,29 +1060,29 @@
         "date": "2026-10-20"
     },
     "increase_inventory_currency_quantity": {
-        "written": false,
-        "checksum": 4292376674,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2659366489,
+        "date": "2027-01-01"
     },
     "increase_inventory_item_quantity": {
-        "written": false,
-        "checksum": 3674467644,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 286567788,
+        "date": "2027-01-01"
     },
     "increase_loot_component_currency_quantity": {
-        "written": false,
-        "checksum": 1613222939,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 750278436,
+        "date": "2027-01-01"
     },
     "increase_loot_component_item_quantity": {
-        "written": false,
-        "checksum": 2990345547,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3745221150,
+        "date": "2027-01-01"
     },
     "increase_maximum_inventory_capacity": {
-        "written": false,
-        "checksum": 1598059183,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 4242509393,
+        "date": "2027-01-01"
     },
     "increase_players_current_class_exp": {
         "written": true,
@@ -1115,14 +1115,14 @@
         "date": "2026-03-15"
     },
     "less_than": {
-        "written": false,
-        "checksum": 1048411801,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3003381245,
+        "date": "2027-01-01"
     },
     "less_than_or_equal_to": {
-        "written": false,
-        "checksum": 2298880839,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1854884363,
+        "date": "2027-01-01"
     },
     "list_of_slot_ids_querying_unit_status": {
         "written": true,
@@ -1130,9 +1130,9 @@
         "date": "2026-12-15"
     },
     "logarithm_operation": {
-        "written": false,
-        "checksum": 403130640,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 523236749,
+        "date": "2027-01-01"
     },
     "logical_and_operation": {
         "written": true,
@@ -1160,9 +1160,9 @@
         "date": "2026-10-20"
     },
     "modulo_operation": {
-        "written": false,
-        "checksum": 4195307244,
-        "date": "2026-02-28"
+        "written": true,
+        "checksum": 699383508,
+        "date": "2027-01-01"
     },
     "monitor_signal": {
         "written": true,
@@ -1175,9 +1175,9 @@
         "date": "2026-10-20"
     },
     "open_shop": {
-        "written": false,
-        "checksum": 15801679,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2301484579,
+        "date": "2027-01-01"
     },
     "pause_basic_motion_device": {
         "written": true,
@@ -1230,14 +1230,14 @@
         "date": "2026-02-28"
     },
     "query_custom_shop_item_sales_info": {
-        "written": false,
-        "checksum": 1653235540,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2174806792,
+        "date": "2027-01-01"
     },
     "query_custom_shop_item_sales_list": {
-        "written": false,
-        "checksum": 1667829809,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 825971977,
+        "date": "2027-01-01"
     },
     "query_dictionarys_length": {
         "written": true,
@@ -1325,14 +1325,14 @@
         "date": "2026-12-15"
     },
     "query_inventory_shop_item_sales_info": {
-        "written": false,
-        "checksum": 1827268693,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2772351308,
+        "date": "2027-01-01"
     },
     "query_inventory_shop_item_sales_list": {
-        "written": false,
-        "checksum": 3876751055,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 730806504,
+        "date": "2027-01-01"
     },
     "query_player_class": {
         "written": true,
@@ -1350,14 +1350,14 @@
         "date": "2026-02-22"
     },
     "query_shop_item_purchase_info": {
-        "written": false,
-        "checksum": 3877784488,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1738015659,
+        "date": "2027-01-01"
     },
     "query_shop_purchase_item_list": {
-        "written": false,
-        "checksum": 946472997,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2419026216,
+        "date": "2027-01-01"
     },
     "query_specified_mini_map_marker_information": {
         "written": false,
@@ -1395,9 +1395,9 @@
         "date": "2026-02-22"
     },
     "range_limiting_operation": {
-        "written": false,
-        "checksum": 223061730,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1631379356,
+        "date": "2027-01-01"
     },
     "read_by_bit": {
         "written": true,
@@ -1425,9 +1425,9 @@
         "date": "2026-11-04"
     },
     "remove_equipment_affix": {
-        "written": false,
-        "checksum": 1204740936,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 125256112,
+        "date": "2027-01-01"
     },
     "remove_interface_control_group_from_control_group_library": {
         "written": false,
@@ -1440,14 +1440,14 @@
         "date": "2026-02-22"
     },
     "remove_item_from_inventory_shop_sales_list": {
-        "written": false,
-        "checksum": 3923764806,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2540145996,
+        "date": "2027-01-01"
     },
     "remove_item_from_purchase_list": {
-        "written": false,
-        "checksum": 3862531090,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2483744470,
+        "date": "2027-01-01"
     },
     "remove_key_value_pairs_from_dictionary_by_key": {
         "written": true,
@@ -1495,9 +1495,9 @@
         "date": "2026-03-15"
     },
     "round_to_integer_operation": {
-        "written": false,
-        "checksum": 2858669034,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2814122184,
+        "date": "2027-01-01"
     },
     "send_signal": {
         "written": true,
@@ -1540,9 +1540,9 @@
         "date": "2026-02-28"
     },
     "set_custom_shop_item_sales_info": {
-        "written": false,
-        "checksum": 1886569084,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3808840655,
+        "date": "2027-01-01"
     },
     "set_entity_active_nameplate": {
         "written": true,
@@ -1565,9 +1565,9 @@
         "date": "2026-02-28"
     },
     "set_equipment_affix_value": {
-        "written": false,
-        "checksum": 1385563221,
-        "date": "2026-02-28"
+        "written": true,
+        "checksum": 1427077267,
+        "date": "2027-01-01"
     },
     "set_faction_settlement_ranking_value": {
         "written": false,
@@ -1580,29 +1580,29 @@
         "date": "2026-02-22"
     },
     "set_inventoryitem_drop_contents": {
-        "written": false,
-        "checksum": 2282825366,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3342920846,
+        "date": "2027-01-01"
     },
     "set_inventory_drop_items_currency_amount": {
-        "written": false,
-        "checksum": 2464402242,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2419561712,
+        "date": "2027-01-01"
     },
     "set_inventory_shop_item_sales_info": {
-        "written": false,
-        "checksum": 1669541214,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3908512153,
+        "date": "2027-01-01"
     },
     "set_item_purchase_info_in_the_purchase_list": {
-        "written": false,
-        "checksum": 197810457,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2609294236,
+        "date": "2027-01-01"
     },
     "set_loot_drop_content": {
-        "written": false,
-        "checksum": 651937839,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2823782962,
+        "date": "2027-01-01"
     },
     "set_mini_map_marker_activation_status": {
         "written": false,
@@ -1730,9 +1730,9 @@
         "date": "2026-04-07"
     },
     "sign_operation": {
-        "written": false,
-        "checksum": 1541318903,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 244726054,
+        "date": "2027-01-01"
     },
     "sine_function": {
         "written": true,
@@ -1790,9 +1790,9 @@
         "date": "2026-10-20"
     },
     "subtraction": {
-        "written": false,
-        "checksum": 1157752645,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 980439271,
+        "date": "2027-01-01"
     },
     "switch_active_text_bubble": {
         "written": true,
@@ -1830,14 +1830,14 @@
         "date": "2026-02-22"
     },
     "take_larger_value": {
-        "written": false,
-        "checksum": 2145554998,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3772052191,
+        "date": "2027-01-01"
     },
     "take_smaller_value": {
-        "written": false,
-        "checksum": 1141152398,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3326546731,
+        "date": "2027-01-01"
     },
     "tangent_function": {
         "written": true,
@@ -1860,9 +1860,9 @@
         "date": "2026-12-15"
     },
     "trigger_loot_drop": {
-        "written": false,
-        "checksum": 1805781083,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 240791476,
+        "date": "2027-01-01"
     },
     "when_aggro_target_changes": {
         "written": true,
@@ -1920,9 +1920,9 @@
         "date": "2026-12-15"
     },
     "when_custom_shop_item_is_sold": {
-        "written": false,
-        "checksum": 2971264881,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3113384015,
+        "date": "2027-01-01"
     },
     "when_deck_selector_is_complete": {
         "written": false,
@@ -1950,9 +1950,9 @@
         "date": "2026-03-01"
     },
     "when_equipment_affix_value_changes": {
-        "written": false,
-        "checksum": 1494639730,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3930906808,
+        "date": "2027-01-01"
     },
     "when_equipment_is_equipped": {
         "written": true,
@@ -1960,9 +1960,9 @@
         "date": "2026-04-04"
     },
     "when_equipment_is_initialized": {
-        "written": false,
-        "checksum": 2036824057,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 130169504,
+        "date": "2027-01-01"
     },
     "when_equipment_is_unequipped": {
         "written": true,
@@ -1990,19 +1990,19 @@
         "date": "2026-11-04"
     },
     "when_items_in_the_inventory_are_used": {
-        "written": false,
-        "checksum": 3890709877,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3462219404,
+        "date": "2027-01-01"
     },
     "when_item_is_added_to_inventory": {
-        "written": false,
-        "checksum": 2425446459,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 800847131,
+        "date": "2027-01-01"
     },
     "when_item_is_lost_from_inventory": {
-        "written": false,
-        "checksum": 305772868,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2927995748,
+        "date": "2027-01-01"
     },
     "when_on_hit_detection_is_triggered": {
         "written": false,
@@ -2050,14 +2050,14 @@
         "date": "2026-12-15"
     },
     "when_selling_inventory_items_in_the_shop": {
-        "written": false,
-        "checksum": 2210750044,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1872383306,
+        "date": "2027-01-01"
     },
     "when_selling_items_to_the_shop": {
-        "written": false,
-        "checksum": 3775528392,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 3367897539,
+        "date": "2027-01-01"
     },
     "when_shield_is_attacked": {
         "written": true,
@@ -2090,14 +2090,14 @@
         "date": "2026-11-04"
     },
     "when_the_quantity_of_inventory_currency_changes": {
-        "written": false,
-        "checksum": 4223667307,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2486334885,
+        "date": "2027-01-01"
     },
     "when_the_quantity_of_inventory_item_changes": {
-        "written": false,
-        "checksum": 3545924532,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2144996825,
+        "date": "2027-01-01"
     },
     "when_timer_is_triggered": {
         "written": true,
@@ -2130,49 +2130,49 @@
         "date": "2026-03-15"
     },
     "3d_vector_addition": {
-        "written": false,
-        "checksum": 1003724982,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 30144910,
+        "date": "2027-01-01"
     },
     "3d_vector_angle": {
-        "written": false,
-        "checksum": 2834334255,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 4082854452,
+        "date": "2027-01-01"
     },
     "3d_vector_cross_product": {
-        "written": false,
-        "checksum": 3775758851,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2860221339,
+        "date": "2027-01-01"
     },
     "3d_vector_dot_product": {
-        "written": false,
-        "checksum": 2109577898,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1140191803,
+        "date": "2027-01-01"
     },
     "3d_vector_modulo_operation": {
-        "written": false,
-        "checksum": 781199941,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1785643712,
+        "date": "2027-01-01"
     },
     "3d_vector_normalization": {
-        "written": false,
-        "checksum": 488491697,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1310703217,
+        "date": "2027-01-01"
     },
     "3d_vector_rotation": {
-        "written": false,
-        "checksum": 3541345477,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2016757106,
+        "date": "2027-01-01"
     },
     "3d_vector_subtraction": {
-        "written": false,
-        "checksum": 2707221190,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 2979321162,
+        "date": "2027-01-01"
     },
     "3d_vector_zoom": {
-        "written": false,
-        "checksum": 1614016869,
-        "date": "2026-02-22"
+        "written": true,
+        "checksum": 1455375111,
+        "date": "2027-01-01"
     },
     "revive_the_active_character": {
         "written": false,
@@ -2231,13 +2231,13 @@
     },
     "when_equipment_is_purchased": {
         "written": true,
-        "checksum": 3274750479,
-        "date": "2026-05-18"
+        "checksum": 1022677613,
+        "date": "2027-01-01"
     },
     "when_equipment_is_sold": {
         "written": true,
-        "checksum": 3770447750,
-        "date": "2026-04-07"
+        "checksum": 3761394469,
+        "date": "2027-01-01"
     },
     "when_floating_interaction_page_is_triggered": {
         "written": true,
@@ -2433,5 +2433,15 @@
         "written": true,
         "checksum": 702773262,
         "date": "2026-12-15"
+    },
+    "remove_item_from_custom_shop_sales_list": {
+        "written": true,
+        "checksum": 1223273103,
+        "date": "2027-01-01"
+    },
+    "set_inventory_item_drop_contents": {
+        "written": true,
+        "checksum": 742316085,
+        "date": "2027-01-01"
     }
 }

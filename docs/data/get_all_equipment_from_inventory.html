@@ -19,6 +19,12 @@
 
 <h2>Usage</h2>
 <p>
+    Entities in Miliastra can have an inventory component that can hold items.
+    Players can interact with their character's inventory
+    by opening the inventory menu in the game.
+    <img src="/mw_doc/image/inventory_demo.webp" alt="inventory demo" class="expandable_img" loading="lazy"/>
+</p>
+<p>
     Use this node to get all equipments in an inventory.
 </p>
 
@@ -34,7 +40,7 @@
 <h2>Notes</h2>
 <ul>
     <li>
-        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> is not an entity,
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> does not exist,
         this node raises "Entity does not exist" error and returns the empty list.
     </li>
     <li>
@@ -54,9 +60,27 @@ Performance may differ from profiling in a test play when playing a published st
 First execution of a node within a node graph execution tends to take a bit longer.
 </span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=get_inventory_capacity" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Inventory Capacity</a>
+    </li>
+    <li>
+        <a href="?node=get_all_basic_items_from_inventory" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get All Inventory Basic Items</a>
+    </li>
+    <li>
+        <a href="?node=get_all_currency_from_inventory" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get All Currency From Inventory</a>
+    </li>
+    <li>
+        <a href="?node=get_inventory_currency_quantity" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Inventory Currency Quantity</a>
+    </li>
+    <li>
+        <a href="?node=get_inventory_item_quantity" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Inventory Item Quantity</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
     <p>Written by: kokokokomi222</p>
-    <p>Last updated: 2026-04-04 (Luna V)</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
     <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/G/get_all_equipment_from_inventory.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

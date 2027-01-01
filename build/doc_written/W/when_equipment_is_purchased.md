@@ -39,6 +39,8 @@ This node took ~10 units to run on average.
 
 # See Also
 * [node:when_equipment_is_sold]
+* [node:when_selling_items_to_the_shop]
+* [node:when_selling_inventory_items_in_the_shop]
 
 # Authors
 * kokokokomi222

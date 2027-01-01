@@ -1,23 +1,111 @@
 <h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Trigger Loot Drop</h1>
 <p>
-     Triggers a loot drop for the dropper entity, with configurable loot type.
+    Drops a loot from an entity.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Dropper Entity</span> (Entity) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Dropper Entity</span> (Entity) - Entity with a trophies component.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Type</span> (Enumeration) - Types: Shared Reward (one share for all), Individualized Reward (one share per person)
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Type</span> (Enumeration) - Type of the loot. One of <code>Shared Reward</code> or <code>Individualized Reward</code>. See notes for detail.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Loot is an entity that holds items.
+    Characters can pick up the loot and add the items to their inventory.
+    Entities can be configured to drop a loot on their destruction
+    using the trophies component.
+    Loot can also be placed as an entity with a loot component.
+    <img src="/mw_doc/image/loot_config.webp" alt="loot config" class="expandable_img" loading="lazy"/>
+</p>
+<p>
+    Use this node to drop a loot from an entity that has a trophies component.
+    The entity retains the content of the trophies component.
+    The loot is dropped at the current position of the entity.
+    It is unnecessary to call this node on destruction of an entity,
+    because the loot from the trophies component is automatically dropped on destruction.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we have a creation that has a trophies component
+    and has this node graph mounted.
+    When the creation is attacked,
+    we drop the contents of the trophies component as a loot
+    if the damage is greater or equal to 100000.
+    <img src="/mw_doc/image/trigger_loot_drop_example.webp" alt="trigger loot drop example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Dropper Entity</span> does not exist,
+        this node raises "Entity does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Dropper Entity</span> does not have a trophies component,
+        this node raises "Entity component does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Type</span> is <code>Shared Reward</code>,
+        one loot entity is shared between players.
+        For example, if 3 apples and 10 mora are dropped using this node,
+        player 1 could pick up 1 apple
+        (perhaps because this player's inventory is full and can't pick up more apples),
+        player 2 could pick up 2 apples,
+        and player 3 could pick up 10 mora,
+        then the loot disappears for all players.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Type</span> is <code>Individualized Reward</code>,
+        each player gets a separate loot entity.
+        For example, if 3 apples and 10 mora are dropped using this node,
+        each player can pick up this loot
+        and each player can gain 3 apples and 10 mora.
+    </li>
+    <li>
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Dropper Entity</span> retains the content of the trophies component.
+        If this node is called again or the entity is destroyed,
+        another loot drops.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    The performance of this node appears to depend on the number of players
+    and on <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Type</span>.
+    This node took ~65 units to run on average for one player.
+    This node took ~85 units to run on average for two players
+    with <code>Shared Reward</code> as <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Type</span>.
+    This node took ~115 units to run on average for two players
+    with <code>Individualized Reward</code> as <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Type</span>.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=set_inventory_drop_items_currency_amount" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Inventory Loot Item/Currency Quantity</a>
+    </li>
+    <li>
+        <a href="?node=set_inventory_item_drop_contents" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Inventory Item Drop Content</a>
+    </li>
+    <li>
+        <a href="?node=set_loot_drop_content" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Loot Drop Content</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/T/trigger_loot_drop.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

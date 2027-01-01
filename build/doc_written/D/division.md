@@ -2,8 +2,8 @@
 Performs division.
 
 # Input Parameters
-* [input:A] (Generic) - Dividend. Must be integer or floating point number.
-* [input:B] (Generic) - Divisor. Must be integer or floating point number.
+* [input:A] (Generic) - Dividend. Must be an integer or a floating point number.
+* [input:B] (Generic) - Divisor. Must be an integer or a floating point number.
 
 # Output Values
 * [output:Result] (Generic) - Result of the division of the input values.
@@ -31,6 +31,8 @@ For example:
 * If [input:B] is `0.0` (float), this node returns `0.0`.
 * If [input:A] is `-2147483648` (smallest possible 32-bit integer) and [input:B] is `-1`,
   this node returns 0 because `2147483648` cannot be represented as a 32-bit integer.
+* If [input:A] or [input:B] is `NaN` (not a number),
+  this node returns `NaN`.
 * Miliastra uses 32-bit floating point number,
   so all the usual issues dealing with 32-bit floats are relevant.
   Repeated arithmetic operations can accumulate precision loss and result in unexpected result.
@@ -40,6 +42,7 @@ This node took ~2 units to run on average (for either integer or float).
 
 # See Also
 * [node:multiplication]
+* [node:modulo_operation]
 
 # Authors
 * kokokokomi222

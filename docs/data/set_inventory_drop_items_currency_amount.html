@@ -1,29 +1,136 @@
-<h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Inventory Drop Items/Currency Amount</h1>
+<h1 class="execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Execution Node"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Inventory Loot Item/Currency Quantity</h1>
 <p>
-     Set the type and quantity of Items or Currency for the Inventory drop
+    Drops a loot of an item or a currency from an inventory.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> (Entity) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> (Entity) - Entity with an inventory component.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Item/Currency Config ID</span> (Config ID) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Item/Currency Config ID</span> (Config ID) - Configuration ID of the item to drop, or configuration ID of the currency to drop.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Quantity Dropped</span> (Integer) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Quantity Dropped</span> (Integer) - Amount of the item or the currency to drop in the loot.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Type</span> (Enumeration) - Types: Shared Reward (one share for all), Individualized Reward (one share per person)
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Type</span> (Enumeration) - Type of the loot. One of <code>Shared Reward</code> or <code>Individualized Reward</code>. See notes for detail.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Loot is an entity that holds items.
+    Characters can pick up the loot and add the items to their inventory.
+    Entities can be configured to drop a loot on their destruction
+    using the trophies component.
+    Loot can also be placed as an entity with a loot component.
+    <img src="/mw_doc/image/loot_config.webp" alt="loot config" class="expandable_img" loading="lazy"/>
+</p>
+<p>
+    Use this node to drop a loot from an entity that has an inventory component.
+    The item or currency dropped will be subtracted from the inventory.
+    The loot is dropped at the current position of the entity.
+    Use <a href="?node=set_inventory_item_drop_contents" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Inventory Item Drop Content</a> instead
+    to drop a loot with multiple items/currencies.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we have a creation that has some currency in its inventory
+    and has this node graph mounted.
+    When the creation is attacked,
+    we drop 10 of this currency (with configuration ID <code>1115684865</code>) as a loot.
+    <img src="/mw_doc/image/set_inventory_drop_items_currency_amount_example.webp" alt="set inventory drop items currency amount example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        This node was renamed from "Set Inventory Drop Items/Currency Amount"
+        to "Set Inventory Loot Item/Currency Quantity".
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> does not exist,
+        this node raises "Entity does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> does not have an inventory component,
+        this node raises "Entity component does not exist" error.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Item/Currency Config ID</span> is
+        not a configuration ID of an item or a currency,
+        this node is no-op.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Quantity Dropped</span> is not positive,
+        this node is no-op.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Quantity Dropped</span> is greater than
+        the amount available in the inventory for that item/currency,
+        the entire amount of the item/currency in the inventory is dropped as the loot.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Type</span> is <code>Shared Reward</code>,
+        one loot entity is shared between players and only one player can pick it up.
+        For example, if 3 apples are dropped using this node,
+        player 1 could pick up 1 apple
+        (perhaps because this player's inventory is full and can't pick up more apples),
+        and player 2 could pick up 2 apples,
+        then the loot disappears for all players.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Type</span> is <code>Individualized Reward</code>,
+        each player gets a separate loot entity.
+        For example, if 3 apples are dropped using this node,
+        each player can pick up this loot
+        and each player can gain 3 apples.
+    </li>
+    <li>
+        The loot prefab used for this node is configured
+        at the item detail panel for item and
+        Currency and Inventory menu for currency.
+        Note that this behavior differs from <a href="?node=set_inventory_item_drop_contents" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Inventory Item Drop Content</a>.
+        <img src="/mw_doc/image/item_loot_config.webp" alt="item loot config" class="expandable_img" loading="lazy"/>
+        <img src="/mw_doc/image/currency_loot_config.webp" alt="currency loot config" class="expandable_img" loading="lazy"/>
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    The performance of this node appears to depend on the number of players
+    and on <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Type</span>.
+    This node took ~80 units to run on average for one player.
+    This node took ~100 units to run on average for two players
+    with <code>Shared Reward</code> as <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Type</span>.
+    This node took ~130 units to run on average for two players
+    with <code>Individualized Reward</code> as <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Loot Type</span>.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=set_inventory_item_drop_contents" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Inventory Item Drop Content</a>
+    </li>
+    <li>
+        <a href="?node=set_loot_drop_content" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Loot Drop Content</a>
+    </li>
+    <li>
+        <a href="?node=trigger_loot_drop" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Trigger Loot Drop</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/S/set_inventory_drop_items_currency_amount.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

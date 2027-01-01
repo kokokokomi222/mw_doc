@@ -1,32 +1,108 @@
-<h1 class="event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Event Node"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When selling items to the shop</h1>
+<h1 class="event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Event Node"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When the Shop Buys an Item</h1>
 <p>
-     This event is triggered when items are purchased by the Shop. The Owner of the Shop Component will receive it
+    Triggers when an item is purchased by a shop.
 </p>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Shop Owner</span> (Entity) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Shop Owner</span> (Entity) - Entity that has the shop component.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Shop Owner GUID</span> (GUID) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Shop Owner GUID</span> (GUID) - GUID of the above entity. <code>0</code> if created dynamically.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Seller Entity</span> (Entity) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Seller Entity</span> (Entity) - Character entity that sold the item.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Shop ID</span> (Integer) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Shop ID</span> (Integer) - ID of the shop in the shop component. e.g. <code>1</code>
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Purchase Item Dictionary</span> (Dictionary) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Purchase Item Dictionary</span> (Dictionary) - Dictionary of the items purchased by the shop. Keys are the configuration ID of the items, values are the numbers of the items. This dictionary can have more than one entry when a bulk sale occurs.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Entities can have shop components that can sell or buy items from characters.
+    <a href="?node=open_shop" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Open Shop</a> is used to open the shop for a player.
+    There are two types of shops: inventory shop and custom shop.
+    Inventory shop sells the items in their inventory,
+    while custom shop sells the items configured in the shop template.
+    <img src="/mw_doc/image/shop_demo.webp" alt="shop demo" class="expandable_img" loading="lazy"/>
+</p>
+<p>
+    Use this node to listen to the event when an item is purchased by a shop.
+    This node must be in a node graph mounted on the entity that has the shop component.
+</p>
+<p>
+    Use <a href="?node=when_selling_inventory_items_in_the_shop" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Inventory Item is Sold in the Shop</a> or
+    <a href="?node=when_custom_shop_item_is_sold" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Custom Shop Item Is Sold in the Shop</a>
+    for the event when an item is sold from a shop.
+    Use <a href="?node=when_equipment_is_purchased" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Equipment is Purchased</a> to get the IDs of the equipment purchased.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we have a node graph mounted on an entity with a shop component.
+    This node graph prints the amount of a currency
+    gained by the character that sold items to this shop.
+    We have a local variable that keeps the total currency gained that is initialized to 0.
+    We iterate over keys of <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Purchase Item Dictionary</span>,
+    getting the price of the item from the purchase list
+    and also the number of the items sold.
+    We multiply those two numbers and add it to the local variable.
+    Finally, when the loop is finished, we print the local variable.
+    <img src="/mw_doc/image/when_selling_items_to_the_shop_example.webp" alt="when selling items to the shop example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        This node was renamed from "When selling items to the shop"
+        to "When the Shop Buys an Item",
+        making which entity mounts this node more clear.
+    </li>
+    <li>
+        A bulk sale triggers this node only once.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~18 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=add_items_to_the_purchase_list" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Add Items to the Purchase List</a>
+    </li>
+    <li>
+        <a href="?node=set_item_purchase_info_in_the_purchase_list" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Set Item Purchase Info in the Purchase List</a>
+    </li>
+    <li>
+        <a href="?node=remove_item_from_purchase_list" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Remove Item From Purchase List</a>
+    </li>
+    <li>
+        <a href="?node=query_shop_purchase_item_list" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Query Shop Purchase Item List</a>
+    </li>
+    <li>
+        <a href="?node=query_shop_item_purchase_info" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Query Shop Item Purchase Info</a>
+    </li>
+    <li>
+        <a href="?node=when_equipment_is_purchased" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Equipment is Purchased</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/W/when_selling_items_to_the_shop.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

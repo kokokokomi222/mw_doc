@@ -1,27 +1,89 @@
 <h1 class="query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Query Node"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get All Currency From Inventory</h1>
 <p>
-     Returns all Currencies in the Inventory, including types and corresponding amounts
+    Gets all currencies in an inventory.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> (Entity) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> (Entity) - Entity with an inventory component.
     </li>
 </ul>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Currency Dictionary</span> (Dictionary) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Currency Dictionary</span> (Dictionary) - Dictionary of currencies in the inventory. Keys are configuration IDs of the currencies and values are the number of the currencies.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Entities in Miliastra can have an inventory component that can hold items.
+    The inventory component can additionally hold currencies.
+    Players can interact with their character's inventory
+    and see the amounts of currencies they are holding
+    by opening the inventory menu in the game.
+    <img src="/mw_doc/image/currency_demo.webp" alt="currency demo" class="expandable_img" loading="lazy"/>
+</p>
+<p>
+    Use this node to get all currencies in an inventory.
+    Consider using <a href="?node=get_inventory_currency_quantity" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Inventory Currency Quantity</a> instead
+    if you just need the amount of a specific currency.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we get the number of different currencies
+    that is in the inventory of the character that selected the tab.
+    <img src="/mw_doc/image/get_all_inventory_currency_example.webp" alt="get all inventory currency example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> does not exist,
+        this node raises "Entity does not exist" error and returns the empty dictionary.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> does not have an inventory component,
+        this node raises "Entity component does not exist" error and returns the empty dictionary.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~15 units to run on average
+    when there are 5 different currencies in the inventory.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=get_inventory_currency_quantity" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Inventory Currency Quantity</a>
+    </li>
+    <li>
+        <a href="?node=get_all_basic_items_from_inventory" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get All Inventory Basic Items</a>
+    </li>
+    <li>
+        <a href="?node=get_inventory_capacity" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Inventory Capacity</a>
+    </li>
+    <li>
+        <a href="?node=increase_inventory_currency_quantity" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Increase Inventory Currency Quantity</a>
+    </li>
+    <li>
+        <a href="?node=when_the_quantity_of_inventory_currency_changes" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When the Quantity of Inventory Currency Changes</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/G/get_all_currency_from_inventory.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

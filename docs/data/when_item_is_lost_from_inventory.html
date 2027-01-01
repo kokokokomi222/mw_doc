@@ -1,29 +1,82 @@
 <h1 class="event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Event Node"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Item Is Lost From Inventory</h1>
 <p>
-     This event is triggered when an Item is removed from the Inventory (its quantity becomes 0). The Owner of the Inventory Component will receive it
+    Triggers when an item is removed from an inventory.
 </p>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Item Owner Entity</span> (Entity) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Item Owner Entity</span> (Entity) - Entity with an inventory component.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Item Owner GUID</span> (GUID) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Item Owner GUID</span> (GUID) - GUID of the above entity. <code>0</code> if the entity was created dynamically.
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Item Config ID</span> (Config ID) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Item Config ID</span> (Config ID) - Configuration ID of the item that was removed. e.g. <code>1107296257</code>
     </li>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Quantity Lost</span> (Integer) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Quantity Lost</span> (Integer) - Number of items removed from the inventory.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Entities in Miliastra can have an inventory component that can hold items.
+    Players can interact with their character's inventory
+    by opening the inventory menu in the game.
+    <img src="/mw_doc/image/inventory_demo.webp" alt="inventory demo" class="expandable_img" loading="lazy"/>
+</p>
+<p>
+    Use this node to listen to the event
+    when an item is removed to an inventory.
+    This node only triggers if the number of the item goes from a positive number to zero.
+    For example, this node does not trigger
+    if 5 apples are lost from an inventory with 10 apples.
+</p>
+<p>
+    It is important that this node must be in an item node graph,
+    not the entity node graph mounted to the entity with the inventory component.
+    This is configured in the item detail panel.
+    <img src="/mw_doc/image/item_node_graph_configure.webp" alt="item node graph configure" class="expandable_img" loading="lazy"/>
+</p>
 
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        The official documentation says
+        "The Owner of the Inventory Component will receive it", but this is not true.
+        This node must be in an item node graph, mounted to the item.
+        This node does not trigger in an entity node graph.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~3 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=when_item_is_added_to_inventory" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Item Is Added to Inventory</a>
+    </li>
+    <li>
+        <a href="?node=when_items_in_the_inventory_are_used" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Inventory Item is Used</a>
+    </li>
+    <li>
+        <a href="?node=when_the_quantity_of_inventory_item_changes" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When the Quantity of Inventory Item Changes</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/W/when_item_is_lost_from_inventory.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

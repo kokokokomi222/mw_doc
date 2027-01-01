@@ -1,30 +1,73 @@
 <h1 class="operation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Operation Node"><use x="0" y="0" width="1" height="1" href="#operation_icon"/></svg> 3D Vector Angle</h1>
 <p>
-     Calculates the angle between two 3D Vectors and outputs it in radians
+    Calculates the angle between two 3D vectors.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> 3D Vector 1</span> (3D Vector) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> 3D Vector 1</span> (3D Vector) - 3D vector. Must not be a zero vector.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> 3D Vector 2</span> (3D Vector) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> 3D Vector 2</span> (3D Vector) - 3D vector. Must not be a zero vector.
     </li>
 </ul>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Angle (Radians)</span> (Floating Point Numbers) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Angle (Radians)</span> (Floating Point Numbers) - The angle between the two vectors. Unit is radians. This value is always between 0 and π, inclusive of both ends.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Use this node to compute the angle between two vectors.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we have a node graph mounted on an entity
+    with a collision trigger configured to trigger with characters.
+    When a character enters the collision trigger,
+    we get the forward vector of the entity and the entered character
+    and compute the angle between the two vectors.
+    If the angle is greater than 90 degrees,
+    we print the message <code>"You are going the wrong way!"</code>.
+    As a result, when character is generally moving
+    in the opposite direction of the entity's forward vector,
+    the warning will be printed.
+    <img src="/mw_doc/image/3d_vector_angle_example.webp" alt="3d vector angle example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        If one of the vector is a zero vector (i.e. <code>(0.0, 0.0, 0.0)</code>),
+        this node raises "Vector is 0" error and returns <code>NaN</code> (not a number).
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    This node took ~1 unit to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=3d_vector_dot_product" class="node operation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#operation_icon"/></svg> 3D Vector Dot Product</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/_/3d_vector_angle.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

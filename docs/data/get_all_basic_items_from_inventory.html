@@ -1,27 +1,114 @@
-<h1 class="query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Query Node"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get all basic items from Inventory</h1>
+<h1 class="query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Query Node"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get All Inventory Basic Items</h1>
 <p>
-     Returns all Basic Items in the Inventory, including Item types and their quantities
+    Gets all items in an inventory.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> (Entity) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> (Entity) - Entity with an inventory component.
     </li>
 </ul>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Basic Item Dictionary</span> (Dictionary) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Basic Item Dictionary</span> (Dictionary) - Dictionary of items in the inventory. Keys are configuration IDs of the items and values are the number of items.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    Entities in Miliastra can have an inventory component that can hold items.
+    Players can interact with their character's inventory
+    by opening the inventory menu in the game.
+    <img src="/mw_doc/image/inventory_demo.webp" alt="inventory demo" class="expandable_img" loading="lazy"/>
+</p>
+<p>
+    Use this node to get all items in an inventory.
+    Items returned by this node include both normal items and equipments.
+    Consider using <a href="?node=get_inventory_item_quantity" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Inventory Item Quantity</a> instead
+    if you just need the count of a specific item.
+</p>
 
+<h2>Example</h2>
+<p>
+    In this example, we have an entity node graph mounted on a chest.
+    We check whether two particular items
+    exist in the inventory of the character that selected the tab.
+    If an item with configuration ID <code>1107296259</code> and
+    an item with configuration ID <code>1107296260</code> are in the character's inventory,
+    we set the preset status to open the chest.
+    Otherwise, we show a text bubble saying that the chest cannot open.
+    <img src="/mw_doc/image/get_all_inventory_basic_items_example.webp" alt="get all inventory basic items example" class="expandable_img" loading="lazy"/>
+</p>
 
+<h2>Notes</h2>
+<ul>
+    <li>
+        This node was renamed from "Get all basic items from Inventory" to "Get All Inventory Basic Items".
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> does not exist,
+        this node raises "Entity does not exist" error and returns the empty dictionary.
+    </li>
+    <li>
+        If <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Inventory Owner Entity</span> does not have an inventory component,
+        this node raises "Entity component does not exist" error and returns the empty dictionary.
+    </li>
+    <li>
+        If there are multiple stacks of one item in the inventory,
+        this node returns the total amount of the item in the stacks.
+    </li>
+</ul>
 
+<h2>Performance</h2>
+<p>
+    The performance of this node depends on the number of items in the inventory.
+    This is maybe because the debugger stores and/or serializes the dictionary,
+    but we are unsure how much faster it runs in release.
+</p>
+<p>
+    This node took ~30 units to run on average
+    when there are 10 different items in the inventory.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=get_inventory_item_quantity" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Inventory Item Quantity</a>
+    </li>
+    <li>
+        <a href="?node=get_all_currency_from_inventory" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get All Currency From Inventory</a>
+    </li>
+    <li>
+        <a href="?node=get_all_equipment_from_inventory" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get all equipment from Inventory</a>
+    </li>
+    <li>
+        <a href="?node=get_inventory_capacity" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Inventory Capacity</a>
+    </li>
+    <li>
+        <a href="?node=increase_inventory_item_quantity" class="node execution"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#execution_icon"/></svg> Increase Inventory Item Quantity</a>
+    </li>
+    <li>
+        <a href="?node=when_item_is_added_to_inventory" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Item Is Added to Inventory</a>
+    </li>
+    <li>
+        <a href="?node=when_item_is_lost_from_inventory" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When Item Is Lost From Inventory</a>
+    </li>
+    <li>
+        <a href="?node=when_the_quantity_of_inventory_item_changes" class="node event"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#event_icon"/></svg> When the Quantity of Inventory Item Changes</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/G/get_all_basic_items_from_inventory.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>

@@ -1,30 +1,75 @@
 <h1 class="operation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" title="Operation Node"><use x="0" y="0" width="1" height="1" href="#operation_icon"/></svg> 3D Vector Rotation</h1>
 <p>
-     Rotates the input 3D Vector by the Euler Angles specified by the rotation and returns the result
+    Rotates a 3D vector by a rotation.
 </p>
 
 <h2>Input Parameters</h2>
 <ul>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Rotate</span> (3D Vector) - This 3D input vector represents a specific rotation in Euler angles
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Rotate</span> (3D Vector) - Rotation given as Euler angles.
     </li>
     <li>
-        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Rotated 3D Vector</span> (3D Vector) - 
+        <span class="input_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#input_icon"/></svg> Rotated 3D Vector</span> (3D Vector) - 3D vector to rotate.
     </li>
 </ul>
 
 <h2>Output Values</h2>
 <ul>
     <li>
-        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Result</span> (3D Vector) - 
+        <span class="output_var"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#output_icon"/></svg> Result</span> (3D Vector) - Rotated 3D vector.
     </li>
 </ul>
 
+<h2>Usage</h2>
+<p>
+    The Euler angles are three angles that represent a 3D rotation.
+    In Miliastra, the first component is the pitch
+    the second component is the yaw
+    and the third component is the roll
+    The angles follow the left-hand rule:
+    positive pitch rotates clockwise from the right,
+    positive yaw rotates clockwise from above,
+    positive roll rotates clockwise from the front.
+    The transformation is applied in the order of roll, pitch, then yaw.
+</p>
+<p>
+    Use this node to apply the rotation given by Euler angles to a 3D vector.
+    Consider using <a href="?node=get_entity_forward_vector" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Entity Forward Vector</a>, <a href="?node=get_entity_upward_vector" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Entity Upward Vector</a>,
+    or <a href="?node=get_entity_right_vector" class="node query"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#query_icon"/></svg> Get Entity Right Vector</a> instead
+    if you need to rotate a standard basis vector (such as <code>(1.0, 0.0, 0.0)</code>)
+    with an entity's rotation.
+</p>
+
+<h2>Example</h2>
+<p>
+    In this example, we want to create a prefab at a position
+    that is 2 meters forward and 2 meters right from the entity, relative to entity's rotation.
+    So we rotate <code>(2.0, 0.0, 2.0)</code> by the entity's rotation
+    and add it to the entity's location to compute the position of the prefab.
+    <img src="/mw_doc/image/3d_vector_rotation_example.webp" alt="3d vector rotation example" class="expandable_img" loading="lazy"/>
+</p>
 
 
+<h2>Performance</h2>
+<p>
+    This node took ~2 units to run on average.
+</p>
+<span class="small">
+Performance may vary for various reasons.
+These numbers are just for giving a sense of rough magnitude.
+Performance may differ from profiling in a test play when playing a published stage.
+First execution of a node within a node graph execution tends to take a bit longer.
+</span>
 
-
+<h2>See Also</h2>
+<ul class="ul_no_dot see_also">
+    <li>
+        <a href="?node=direction_vector_to_rotation" class="node operation"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use x="0" y="0" width="1" height="1" href="#operation_icon"/></svg> Direction Vector to Rotation</a>
+    </li>
+</ul>
 
 <h2>Credits</h2>
-    <p>Last updated: 2026-02-22 (Luna IV)</p>
+    <p>Written by: kokokokomi222</p>
+    <p>Last updated: 2027-01-01 (v7.3)</p>
+    <p><a class="outbound_link" href="https://github.com/kokokokomi222/mw_doc/commits/master/build/doc_written/_/3d_vector_rotation.md">See Edit History</a></p>
     <p>Got improvement to this doc? <a class="outbound_link" href="https://forms.gle/SEe61aTg6L3Am65B9">Please submit it here.</a></p>
